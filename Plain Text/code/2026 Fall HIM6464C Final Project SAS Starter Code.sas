@@ -58,11 +58,34 @@ footnote;
 ods text = "
 ^{style [fontweight=bold fontsize=14pt] Research Question}
 
-INSERT RESEARCH QUESTION HERE
+Research Question:
 
+   Among patients eligible for breast cancer screening,
+   are those with prior breast imaging completed outside
+   the health system less likely to be documented as
+   up-to-date on breast cancer screening after adjusting
+   for age, insurance type, rurality, annual wellness visit
+   completion, and no-show history?
+   
 Hypothesis:
-INSERT HYPOTHESIS HERE
+
+   Patients with prior breast imaging completed outside
+   the health system will have lower odds of being
+   documented as up-to-date on breast cancer screening
+   compared with patients without prior outside-system
+   imaging after adjusting for age, insurance type,
+   rurality, annual wellness visit completion, and
+   no-show history.
 ";
+
+/* Added by Sydni Davis
+   11/09/2026
+
+   Added project research question and hypothesis
+   related to breast cancer screening documentation
+   and prior imaging completed outside the health system.
+   
+*/
 
 /*************************************************************************/
 /* PART 2: ANALYSIS	                                                     */
