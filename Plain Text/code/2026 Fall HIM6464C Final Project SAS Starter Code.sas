@@ -3,27 +3,53 @@
 /* Evidence-Based Quality Improvement Analytics Project                  */
 /*************************************************************************/
 
-/* Name(s): */
-/* Group #: */
-/* GitHub URL: */
-/* Research Question: */
+/* Name(s): Sydni Davis, Julia Parys, & Ketwana Smith 
+*/
+
+/* Group #: 8 
+*/
+
+/* GitHub URL: https://github.com/Skdavis02/HIM6464_Final_Project_Group8
+*/
+
+ /* Research Question: 
+   Among patients eligible for breast cancer screening,
+   are those with prior breast imaging completed outside
+   the health system less likely to be documented as
+   up-to-date on breast cancer screening after adjusting
+   for age, insurance type, rurality, annual wellness visit
+   completion, and no-show history?
+*/
 
 /*************************************************************************/
 /* LIBNAME STATEMENT                                                     */
 /*************************************************************************/
 
-libname final "/your/path";
+libname final "/home/u64291420";
 
 /*************************************************************************/
 /* ODS HTML SETUP                                                       */
 /*************************************************************************/
 
-ods html path="..."
+ods html path="/home/u64291420"
 file="Final_Project.html"
 style=htmlblue;
 
 title;
 footnote;
+
+/* Added by Sydni Davis
+   11/09/2026
+
+   Completed initial SAS project setup:
+   - Added group member information
+   - Added GitHub repository URL
+   - Added research question
+   - Updated LIBNAME statement for SAS OnDemand
+   - Updated ODS HTML output path
+   - Verified connection to the BC dataset
+   - Confirmed HTML output file generation
+*/
 
 /*************************************************************************/
 /* PART 1: RESEARCH QUESTION                                         */
@@ -136,12 +162,12 @@ ods text = "
 ^{style [fontweight=bold fontsize=14pt] Executive Recommendation}
 
 Discuss the following 1-2 paragraphs:
-•	Why that AI platform was selected instead of the others
-•	What the AI did well
-•	What information was missing
-•	What information required verification
-•	Any potential inaccuracies
-•	Whether the output was appropriate for the audience
+â€¢	Why that AI platform was selected instead of the others
+â€¢	What the AI did well
+â€¢	What information was missing
+â€¢	What information required verification
+â€¢	Any potential inaccuracies
+â€¢	Whether the output was appropriate for the audience
 
 ";
 /*************************************************************************/
