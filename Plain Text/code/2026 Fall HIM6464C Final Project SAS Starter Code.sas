@@ -1,92 +1,3 @@
-/*************************************************************************/
-/* HIM 6464C Final Project                                               */
-/* Evidence-Based Quality Improvement Analytics Project                  */
-/*************************************************************************/
-
-/* Name(s): Sydni Davis, Julia Parys, & Ketwana Smith 
-*/
-
-/* Group #: 8 
-*/
-
-/* GitHub URL: https://github.com/Skdavis02/HIM6464_Final_Project_Group8
-*/
-
- /* Research Question: 
-   Among patients eligible for breast cancer screening,
-   are those with prior breast imaging completed outside
-   the health system less likely to be documented as
-   up-to-date on breast cancer screening after adjusting
-   for age, insurance type, rurality, annual wellness visit
-   completion, and no-show history?
-*/
-
-/*************************************************************************/
-/* LIBNAME STATEMENT                                                     */
-/*************************************************************************/
-
-libname final "/home/u64291420";
-
-/*************************************************************************/
-/* ODS HTML SETUP                                                       */
-/*************************************************************************/
-
-ods html path="/home/u64291420"
-file="Final_Project.html"
-style=htmlblue;
-
-title;
-footnote;
-
-/* Added by Sydni Davis
-   11/09/2026
-
-   Completed initial SAS project setup:
-   - Added group member information
-   - Added GitHub repository URL
-   - Added research question
-   - Updated LIBNAME statement for SAS OnDemand
-   - Updated ODS HTML output path
-   - Verified connection to the BC dataset
-   - Confirmed HTML output file generation
-*/
-
-/*************************************************************************/
-/* PART 1: RESEARCH QUESTION                                         */
-/*************************************************************************/
-
-ods text = "
-^{style [fontweight=bold fontsize=14pt] Research Question}
-
-Research Question:
-
-   Among patients eligible for breast cancer screening,
-   are those with prior breast imaging completed outside
-   the health system less likely to be documented as
-   up-to-date on breast cancer screening after adjusting
-   for age, insurance type, rurality, annual wellness visit
-   completion, and no-show history?
-   
-Hypothesis:
-
-   Patients with prior breast imaging completed outside
-   the health system will have lower odds of being
-   documented as up-to-date on breast cancer screening
-   compared with patients without prior outside-system
-   imaging after adjusting for age, insurance type,
-   rurality, annual wellness visit completion, and
-   no-show history.
-";
-
-/* Added by Sydni Davis
-   11/09/2026
-
-   Added project research question and hypothesis
-   related to breast cancer screening documentation
-   and prior imaging completed outside the health system.
-   
-*/
-
 /************************************************************/
 /* PART 2: ANALYSIS */
 /************************************************************/
@@ -132,8 +43,6 @@ value noshowfmt
 run;
 
 /* Apply labels and formats */
-
-
 
 data bc_data;
     set final.bc;
@@ -336,14 +245,17 @@ run;
 
 ods text="
 The crude logistic regression model examined the
-association between prior imaging completed outside
-the health system and up-to-date breast cancer screening
-status. Patients with prior outside-system imaging had
-lower odds of being documented as up-to-date on breast
-cancer screening compared with patients without prior
-outside-system imaging (OR=0.853, 95% CI: 0.534-1.362).
-However, this association was not statistically
-significant (p=0.5049).";
+association between prior breast imaging completed
+outside the health system and up-to-date breast cancer
+screening status. Patients with prior outside-system
+imaging had lower odds of being documented as up-to-date
+on breast cancer screening compared with patients
+without prior outside-system imaging (OR=0.853,
+95% CI: 0.534-1.362). However, this association was
+not statistically significant (p=0.5049), suggesting
+that prior outside-system imaging alone was not
+associated with screening documentation status in the
+unadjusted model.";
 
 
 /*************************************************************************/
