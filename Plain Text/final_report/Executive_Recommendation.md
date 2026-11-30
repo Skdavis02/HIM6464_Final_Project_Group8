@@ -16,11 +16,11 @@ These findings suggest that healthcare access, preventive care utilization, and 
 ## 2. Recommended Interventions
 Improve Access to Breast Cancer Screening in Rural Communities
 
-The organization should consider partnering with local healthcare facilities and offering mobile mammography services in rural communities. Our analysis found that rural patients had 39.3% lower odds of being documented as up-to-date on breast cancer screening. Sprague et al. (2021) identified travel distance and limited access to healthcare services as barriers to breast cancer care in rural areas. Bringing screening services closer to patients could reduce transportation barriers, increase screening participation, and help address disparities between rural and urban populations.
+The organization should consider partnering with local healthcare facilities and offering mobile mammography services in rural communities. Our analysis found that rural patients had 39.3% lower odds of being documented as up to date on breast cancer screening. Sprague et al. (2021) identified travel distance and limited access to healthcare services as barriers to breast cancer care in rural areas. Bringing screening services closer to patients could reduce transportation barriers, increase screening participation, and help address disparities between rural and urban populations.
 
 Incorporate Breast Cancer Screening into Annual Wellness Visits
 
-Patients who completed an annual wellness visit had 56.8% higher odds of being documented as up-to-date on breast cancer screening. The organization should use these visits as an opportunity to review screening history, educate patients, and schedule mammograms when needed. EHR reminders could also notify providers when patients are due for screening. The CDC (2026) supports the use of provider reminders to improve screening participation. This approach could reduce missed opportunities for preventive care.
+Patients who completed an annual wellness visit had 56.8% higher odds of being documented as up to date on breast cancer screening. The organization should use these visits as an opportunity to review screening history, educate patients, and schedule mammograms when needed. EHR reminders could also notify providers when patients are due for screening. The CDC (2026) supports the use of provider reminders to improve screening participation. This approach could reduce missed opportunities for preventive care.
 
 Strengthen Patient Outreach and Follow-Up Processes
 
