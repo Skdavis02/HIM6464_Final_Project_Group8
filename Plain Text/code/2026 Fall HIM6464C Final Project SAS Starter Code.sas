@@ -213,6 +213,26 @@ associated with breast cancer screening compliance,
 including prior imaging completed outside the health
 system.";
 
+data Table1_StudyPopulation;
+    set bc_data;
+
+    keep Age
+         Race_Ethnicity
+         Insurance
+         Rural_Urban
+         Annual_Wellness_Visit
+         No_Show_History
+         Up_To_Date_Screening
+         Prior_Imaging_Outside_System;
+run;
+
+proc export
+    data=Table1_StudyPopulation
+    outfile="/home/u64291420/Table1_StudyPopulation.csv"
+    dbms=csv
+    replace;
+run;
+
 
 /************************************************************************/
 /* TABLE 2: RESEARCH QUESTION ANALYSIS                                  */
@@ -256,6 +276,21 @@ imaging completed outside the health system. This figure
 provides an initial visual assessment of the relationship
 between external imaging history and documented screening
 compliance.";
+
+
+proc freq data=bc_data noprint;
+    tables Prior_Imaging_Outside_System*
+           Up_To_Date_Screening
+           / out=Table2_ResearchQuestion;
+run;
+
+proc export
+    data=Table2_ResearchQuestion
+    outfile="/home/u64291420/Table2_ResearchQuestion.csv"
+    dbms=csv
+    replace;
+run;
+
 
 
 /*************************************************************************/
