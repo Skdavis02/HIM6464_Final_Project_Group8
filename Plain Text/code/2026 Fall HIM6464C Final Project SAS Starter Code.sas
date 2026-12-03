@@ -434,18 +434,12 @@ ods text = 'Sprague, B. L., Ahern, T. P., Herschorn, S. D., Sowden, M., Weaver, 
 /* PART 5: AI EVALUATION			                                     */
 /*************************************************************************/
 
-ods text = "
-^{style [fontweight=bold fontsize=14pt] Executive Recommendation}
+ods text = '^{style [fontweight=bold fontsize=14pt] AI Evaluation}';
 
-Discuss the following 1-2 paragraphs:
-•	Why that AI platform was selected instead of the others
-•	What the AI did well
-•	What information was missing
-•	What information required verification
-•	Any potential inaccuracies
-•	Whether the output was appropriate for the audience
+ods text = 'I selected ChatGPT to assist with developing the Executive Recommendation based on my experience comparing ChatGPT, Microsoft Copilot, and Claude earlier in the semester. Although all three platforms provided useful information, I felt that ChatGPT did the best job of organizing information, explaining key findings, and connecting related topics. For this project, ChatGPT helped organize our analytical findings, develop recommendations based on those findings, and present the information in a way that would be appropriate for the Chief Quality Officer and the organization''s Quality Improvement Committee. It also helped identify opportunities to strengthen the recommendations by connecting our findings to existing literature, EHR documentation practices, and patient safety concerns. Overall, the output was appropriate for the intended audience because it focused on the major findings and actionable recommendations rather than overwhelming leadership with technical or statistical information.';
 
-";
+ods text = 'Although ChatGPT was helpful throughout this process, the output still required human review and verification. One area that needed additional attention was the distinction between actual breast cancer screening completion and documented screening status within the EHR. This distinction is important because incomplete records do not necessarily mean that a patient has not completed screening. Statistical findings, interpretations, and references also required verification to ensure that the recommendations accurately reflected our analysis and the supporting literature. Another potential concern was that AI could overstate the relationship between variables or present an association as causation. Throughout the process, I reviewed and revised the AI-generated content to ensure that it aligned with our findings and the purpose of the project. This experience reinforced the importance of using generative AI as a supporting tool rather than a replacement for human judgment, critical thinking, and data validation.';
+
 /*************************************************************************/
 /* CLOSE ODS                                                            */
 /*************************************************************************/
