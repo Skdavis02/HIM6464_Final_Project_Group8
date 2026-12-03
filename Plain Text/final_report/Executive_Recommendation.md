@@ -48,9 +48,10 @@ To determine whether the recommended interventions are effective, leadership sho
 Leadership should review these metrics quarterly, compare results with baseline performance, and make adjustments to the recommended interventions as needed.
 
 ## 5. Final Recommendation
-Based on the findings, healthcare leadership should prioritize improving access to breast cancer screening, increasing patient engagement, and strengthening the accuracy of EHR documentation. Although the analysis did not establish a statistically significant association between prior outside-system imaging and screening documentation status, it identified rurality, annual wellness visit completion, and missed appointments as important factors associated with screening status.
 
-By addressing barriers to preventive care, improving patient outreach, and strengthening health information exchange, the organization can work toward reducing screening disparities and improving the reliability of its quality measures. Leadership should also continue monitoring performance to determine whether these efforts are effective and make adjustments as needed. The goal is not only to increase breast cancer screening rates but also to ensure that the data accurately reflects the care patients receive, regardless of where that care is provided.
+Based on our findings, we recommend that the Chief Quality Officer invest organizational resources in improving access to breast cancer screening, strengthening patient outreach, and enhancing EHR infrastructure. Our analysis identified rurality, annual wellness visit completion, and missed appointments as significant factors associated with documented screening status (Davis et al., 2026).
+
+The findings from Sprague et al. (2021) support addressing barriers to care in rural communities, while the Harvard EHR case study highlights the importance of accurate documentation and reliable reporting processes (MacCready, 2025). Investing in these areas could help reduce screening disparities, improve patient safety, and strengthen the reliability of organizational quality measures. Leadership should continue monitoring performance to ensure resources are being used effectively and improvements are sustained.
 
 ## References
 Davis, S., Parys, J., & Smith, K. (2026). *Evidence-based quality improvement analytics project: Breast cancer screening performance* [Unpublished SAS analytical report]. University of Central Florida. https://github.com/Skdavis02/HIM6464_Final_Project_Group8
