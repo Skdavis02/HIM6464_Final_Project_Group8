@@ -14,17 +14,18 @@ While the findings did not statistically support the original hypothesis, the an
 These findings suggest that healthcare access, preventive care utilization, and patient engagement may play an important role in documented breast cancer screening compliance. Focusing improvement efforts on these areas could help the health system address screening gaps and improve preventive care among eligible patients.
 
 ## 2. Recommended Interventions
-Improve Access to Breast Cancer Screening in Rural Communities
 
-The organization should consider partnering with local healthcare facilities and offering mobile mammography services in rural communities. Our analysis found that rural patients had 39.3% lower odds of being documented as up to date on breast cancer screening. Sprague et al. (2021) identified travel distance and limited access to healthcare services as barriers to breast cancer care in rural areas. Bringing screening services closer to patients could reduce transportation barriers, increase screening participation, and help address disparities between rural and urban populations.
+### Improve Access to Breast Cancer Screening in Rural Communities
 
-Incorporate Breast Cancer Screening into Annual Wellness Visits
+The organization should consider partnering with local healthcare facilities and offering mobile mammography services in rural communities. Our analysis found that rural patients had 39.3% lower odds of being documented as up to date on breast cancer screening (Davis et al., 2026). Sprague et al. (2021) identified travel distance and limited access to healthcare services as barriers to breast cancer care in rural areas. Bringing screening services closer to patients could reduce transportation barriers, increase screening participation, and help address disparities between rural and urban populations.
 
-Patients who completed an annual wellness visit had 56.8% higher odds of being documented as up to date on breast cancer screening. The organization should use these visits as an opportunity to review screening history, educate patients, and schedule mammograms when needed. EHR reminders could also notify providers when patients are due for screening. The CDC (2026) supports the use of provider reminders to improve screening participation. This approach could reduce missed opportunities for preventive care.
+### Incorporate Breast Cancer Screening into Annual Wellness Visits
 
-Strengthen Patient Outreach and Follow-Up Processes
+Patients who completed an annual wellness visit had 56.8% higher odds of being documented as up to date on breast cancer screening (Davis et al., 2026). The organization should use these visits as an opportunity to review screening history, educate patients, and schedule mammograms when needed. EHR reminders could also notify providers when patients are due for screening. The Centers for Disease Control and Prevention (CDC, 2026b) supports the use of provider reminders to increase screening participation. This approach could reduce missed opportunities for preventive care.
 
-Each missed appointment was associated with a 26% decrease in the odds of being documented as up to date. The organization should implement an EHR based follow-up system that identifies patients with overdue screenings or missed appointments. Automated reminders, personal phone calls, and scheduling assistance could help patients overcome barriers to completing screenings. The CDC (2026) identifies patient reminders as an effective strategy for increasing cancer screening participation. Assigning staff to monitor outstanding referrals and abnormal imaging results could also improve continuity of care and reduce the risk of delayed diagnoses.
+### Strengthen Patient Outreach and Follow-Up Processes
+
+Each missed appointment was associated with a 26% decrease in the odds of being documented as up to date (Davis et al., 2026). The organization should implement an EHR-based follow-up system that identifies patients with overdue screenings or missed appointments. Automated reminders, personal phone calls, and scheduling assistance could help patients overcome barriers to completing screenings. The CDC (2026a) identifies patient reminders as an effective strategy for increasing cancer screening participation. Assigning staff to monitor outstanding referrals and abnormal imaging results could also improve continuity of care and reduce the risk of delayed diagnoses.
 
 ## 3. Data Infrastructure Recommendations
 The organization should establish standardized documentation practices within the EHR to improve the accuracy and completeness of breast cancer screening data. This could include designated fields for screening dates, imaging results, outside-system imaging, and follow-up status. Having this information documented consistently would help distinguish patients who are overdue for screening from those who have completed screening elsewhere but whose records are incomplete.
