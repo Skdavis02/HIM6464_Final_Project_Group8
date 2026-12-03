@@ -27,6 +27,9 @@ Strengthen Patient Outreach and Follow-Up Processes
 Each missed appointment was associated with a 26% decrease in the odds of being documented as up to date. The organization should implement an EHR based follow-up system that identifies patients with overdue screenings or missed appointments. Automated reminders, personal phone calls, and scheduling assistance could help patients overcome barriers to completing screenings. The CDC (2026) identifies patient reminders as an effective strategy for increasing cancer screening participation. Assigning staff to monitor outstanding referrals and abnormal imaging results could also improve continuity of care and reduce the risk of delayed diagnoses.
 
 ## 3. Data Infrastructure Recommendations
+The organization should establish standardized documentation practices within the EHR to improve the accuracy and completeness of breast cancer screening data. This could include designated fields for screening dates, imaging results, outside system imaging, and follow-up status. Having this information documented consistently would help distinguish patients who are overdue for screening from those who have completed screening elsewhere but whose records are incomplete.
+
+Another recommendation is to develop a quality monitoring dashboard that allows leadership to track screening rates by geographic location, annual wellness visit completion, and missed appointment history. The dashboard should also identify missing imaging records and unresolved abnormal results that require follow-up. Regular data validation should be performed to ensure the information being reported is accurate. Having access to reliable and timely information would help leadership identify disparities, prioritize resources, and make more informed decisions about future quality improvement initiatives.
 
 ## 4. Measuring Success
 
