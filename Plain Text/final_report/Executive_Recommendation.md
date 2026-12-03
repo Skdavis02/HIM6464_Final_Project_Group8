@@ -43,6 +43,9 @@ To determine whether the recommended interventions are effective, leadership sho
 Leadership should review these metrics quarterly to evaluate progress and make adjustments to the recommended interventions as needed.
 
 ## 5. Final Recommendation
+Based on the findings, healthcare leadership should prioritize improving access to breast cancer screening, increasing patient engagement, and strengthening the accuracy of EHR documentation. Although the analysis did not establish a statistically significant association between prior outside system imaging and screening documentation status, it identified rurality, annual wellness visit completion, and missed appointments as important factors associated with screening status.
+
+By addressing barriers to preventive care, improving patient outreach, and strengthening health information exchange, the organization can work toward reducing screening disparities and improving the reliability of its quality measures. Leadership should also continue monitoring performance to determine whether these efforts are effective and make adjustments as needed. The goal is not only to increase breast cancer screening rates but also to ensure that the data accurately reflects the care patients receive, regardless of where that care is provided.
 
 ## References
 Sprague et al. (2021). Identifying key barriers to effective breast cancer control in rural settings.
