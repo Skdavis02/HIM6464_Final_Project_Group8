@@ -54,8 +54,13 @@ Based on our findings, we recommend that the Chief Quality Officer invest organi
 The findings from Sprague et al. (2021) support addressing barriers to care in rural communities, while the Harvard EHR case study highlights the importance of accurate documentation and reliable reporting processes (MacCready, 2025). Investing in these areas could help reduce screening disparities, improve patient safety, and strengthen the reliability of organizational quality measures. Leadership should continue monitoring performance to ensure resources are being used effectively and improvements are sustained.
 
 ## References
+
+Centers for Disease Control and Prevention. (2026a, September 17). *Client (patient) reminders*. https://www.cdc.gov/cancer/php/interventions/client-reminders.html
+
+Centers for Disease Control and Prevention. (2026b, September 17). *Provider reminders*. https://www.cdc.gov/cancer/php/interventions/provider-reminders.html
+
 Davis, S., Parys, J., & Smith, K. (2026). *Evidence-based quality improvement analytics project: Breast cancer screening performance* [Unpublished SAS analytical report]. University of Central Florida. https://github.com/Skdavis02/HIM6464_Final_Project_Group8
 
 MacCready, J. C. (2025, September 10). *Delayed breast cancer diagnosis due to automated EHR report error*. CRICO. https://www.rmf.harvard.edu/Risk-Prevention-and-Education/Case-Study-Catalog-Page/Case-Study/2025/Delayed-Breast-Cancer-Diagnosis-due-to-Automated-EHR-Report-Error
 
-Sprague, B. L., Ahern, T. P., Herschorn, S. D., Sowden, M., Weaver, D. L., & Wood, M. E. (2021). Identifying key barriers to effective breast cancer control in rural settings. *Preventive Medicine, 152*(Pt. 2), 106741. https://doi.org/10.1016/j.ypmed.2021.106741
+Sprague, B. L., Ahern, T. P., Herschorn, S. D., Sowden, M., Weaver, D. L., & Wood, M. E. (2021). Identifying key barriers to effective breast cancer control in rural settings. *Preventive Medicine, 152*(Pt. 2), Article 106741. https://doi.org/10.1016/j.ypmed.2021.106741
