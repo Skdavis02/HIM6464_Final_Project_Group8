@@ -32,6 +32,15 @@ The organization should establish standardized documentation practices within th
 Another recommendation is to develop a quality monitoring dashboard that allows leadership to track screening rates by geographic location, annual wellness visit completion, and missed appointment history. The dashboard should also identify missing imaging records and unresolved abnormal results that require follow-up. Regular data validation should be performed to ensure the information being reported is accurate. Having access to reliable and timely information would help leadership identify disparities, prioritize resources, and make more informed decisions about future quality improvement initiatives.
 
 ## 4. Measuring Success
+To determine whether the recommended interventions are effective, leadership should monitor the following three metrics over the next year. These metrics would help the organization evaluate its progress, identify areas that still need attention, and determine whether additional resources are needed.
+
+| Metric | Why It Matters | Desired Direction |
+|---|---|---|
+| Breast cancer screening completion rate | Measures whether more eligible patients are documented as up to date on breast cancer screening. The current documented screening rate is 76.4%. | Increase |
+| Rural breast cancer screening rate | Helps determine whether the organization is reducing screening disparities between rural and urban patients and improving access to preventive care. | Increase |
+| Missed appointment rate | Helps evaluate whether patient outreach, appointment reminders, and scheduling improvements are reducing missed appointments and improving patient engagement. | Decrease |
+
+Leadership should review these metrics quarterly to evaluate progress and make adjustments to the recommended interventions as needed.
 
 ## 5. Final Recommendation
 
