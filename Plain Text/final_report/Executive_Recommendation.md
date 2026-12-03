@@ -36,15 +36,16 @@ The Harvard EHR case study demonstrated how an automated reporting error resulte
 The organization should also develop a quality monitoring dashboard that allows leadership to track screening rates by geographic location, annual wellness visit completion, and missed appointment history. The dashboard should identify missing imaging records and unresolved abnormal results that require follow-up. Regular data validation would help ensure that the information being reported is accurate and allow leadership to identify disparities, prioritize resources, and make more informed decisions about future quality improvement initiatives.
 
 ## 4. Measuring Success
+
 To determine whether the recommended interventions are effective, leadership should monitor the following three metrics over the next year. These metrics would help the organization evaluate its progress, identify areas that still need attention, and determine whether additional resources are needed.
 
 | Metric | Why It Matters | Desired Direction |
 |---|---|---|
-| Breast cancer screening completion rate | Measures whether more eligible patients are documented as up to date on breast cancer screening. The current documented screening rate is 76.4%. | Increase |
-| Rural breast cancer screening rate | Helps determine whether the organization is reducing screening disparities between rural and urban patients and improving access to preventive care. | Increase |
-| Missed appointment rate | Helps evaluate whether patient outreach, appointment reminders, and scheduling improvements are reducing missed appointments and improving patient engagement. | Decrease |
+| Documented breast cancer screening completion rate | Measures the percentage of eligible patients documented as up to date on breast cancer screening. The current rate is 76.4% (Davis et al., 2026). | Increase |
+| Rural-urban breast cancer screening gap | Compares documented screening rates between rural and urban patients to determine whether screening disparities are decreasing. | Decrease |
+| Missed appointment rate | Helps evaluate whether patient outreach, appointment reminders, and scheduling improvements are reducing missed appointments. | Decrease |
 
-Leadership should review these metrics quarterly to evaluate progress and make adjustments to the recommended interventions as needed.
+Leadership should review these metrics quarterly, compare results with baseline performance, and make adjustments to the recommended interventions as needed.
 
 ## 5. Final Recommendation
 Based on the findings, healthcare leadership should prioritize improving access to breast cancer screening, increasing patient engagement, and strengthening the accuracy of EHR documentation. Although the analysis did not establish a statistically significant association between prior outside-system imaging and screening documentation status, it identified rurality, annual wellness visit completion, and missed appointments as important factors associated with screening status.
