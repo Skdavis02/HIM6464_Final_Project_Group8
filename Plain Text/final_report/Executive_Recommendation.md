@@ -48,6 +48,8 @@ Based on the findings, healthcare leadership should prioritize improving access 
 By addressing barriers to preventive care, improving patient outreach, and strengthening health information exchange, the organization can work toward reducing screening disparities and improving the reliability of its quality measures. Leadership should also continue monitoring performance to determine whether these efforts are effective and make adjustments as needed. The goal is not only to increase breast cancer screening rates but also to ensure that the data accurately reflects the care patients receive, regardless of where that care is provided.
 
 ## References
-Sprague et al. (2021). Identifying key barriers to effective breast cancer control in rural settings.
-Centers for Disease Control and Prevention (2026). Provider Reminders.
-Centers for Disease Control and Prevention (2026). Client (Patient) Reminders.
+Davis, S., Parys, J., & Smith, K. (2026). *Evidence-based quality improvement analytics project: Breast cancer screening performance* [Unpublished SAS analytical report]. University of Central Florida. https://github.com/Skdavis02/HIM6464_Final_Project_Group8
+
+MacCready, J. C. (2025, September 10). *Delayed breast cancer diagnosis due to automated EHR report error*. CRICO. https://www.rmf.harvard.edu/Risk-Prevention-and-Education/Case-Study-Catalog-Page/Case-Study/2025/Delayed-Breast-Cancer-Diagnosis-due-to-Automated-EHR-Report-Error
+
+Sprague, B. L., Ahern, T. P., Herschorn, S. D., Sowden, M., Weaver, D. L., & Wood, M. E. (2021). Identifying key barriers to effective breast cancer control in rural settings. *Preventive Medicine, 152*(Pt. 2), 106741. https://doi.org/10.1016/j.ypmed.2021.106741
