@@ -12,9 +12,48 @@
 
 ChatGPT was used to assist with developing, organizing, and refining the Executive Recommendation. The following appendix documents the original prompts submitted to ChatGPT and the corresponding AI-generated responses used during the development process.
 
-## Prompt 1: Initial Executive Recommendation
+## Prompt 1
+
+### Original Prompt
+Interpret the breast cancer screening analysis and summarize the key findings.
+
+### Original AI-Generated Response
+## Interpretation of Breast Cancer Screening Analysis
+The analysis examined breast cancer screening performance among 500 eligible patients to determine whether prior breast imaging completed outside the health system was associated with a lower likelihood of being documented as up to date on breast cancer screening. Overall, 76.4% (382 patients) were documented as up to date, while 23.6% (118 patients) were not.
+Key Findings
+Factor	Analytical Finding	Interpretation
+Prior outside-system imaging	No statistically significant association	The findings did not support the original hypothesis that patients with prior outside-system imaging were less likely to be documented as up to date.
+Rural residence	39.3% lower odds	Rural patients may face additional barriers to accessing preventive healthcare services.
+Annual wellness visit completion	56.8% higher odds	Annual wellness visits may provide opportunities to identify screening needs and coordinate preventive care.
+Missed appointments	26% lower odds per missed appointment	Missed appointments may indicate barriers to healthcare access, patient engagement, or continuity of care.
+
+## Implications for Healthcare Leadership
+Although the analysis did not statistically support the original hypothesis, the findings identified several opportunities for quality improvement. Healthcare leadership should consider prioritizing access to breast cancer screening in rural communities, incorporating screening assessments into annual wellness visits, and strengthening patient outreach and appointment follow-up processes.
+
+Potential interventions include mobile mammography services, partnerships with rural healthcare facilities, EHR-based screening reminders, and targeted outreach to patients with a history of missed appointments.
+Limitations of EHR-Derived Data
+An important limitation is that documented screening status may not accurately reflect actual screening completion. Patients may have received mammograms outside the health system without those results being incorporated into their electronic health records. Incomplete documentation, inconsistent data entry, and limitations in health information exchange could affect the accuracy of reported screening performance.
+
+Additionally, the observed relationships represent associations and do not establish causation. The reported odds should not be interpreted as equivalent changes in screening probability. Confidence intervals and p-values from the final regression output should also be reviewed to confirm the statistical significance and precision of each association.
+Overall Conclusion
+The findings suggest that healthcare access, preventive care utilization, and patient engagement are important areas for further investigation and quality improvement. Healthcare leadership should consider targeted interventions addressing these areas while strengthening EHR documentation and data exchange processes. Combining improvements in healthcare delivery with improvements in data quality could help reduce screening disparities and ensure that organizational quality measures more accurately reflect the care patients receive.
+
+This interpretation is based on the analytical findings provided and has not been independently validated against the original SAS dataset or complete regression output.
+
+## Prompt 2
 
 ### Original Prompt
 
 ### Original AI-Generated Response
 
+## Prompt 3
+
+### Original Prompt
+
+### Original AI-Generated Response
+
+## Prompt 4
+
+### Original Prompt
+
+### Original AI-Generated Response
