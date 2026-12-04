@@ -10,94 +10,125 @@
 
 ## Purpose of AI Use
 
-ChatGPT was used to assist with developing, organizing, and refining the Executive Recommendation. The following appendix documents the original prompts submitted to ChatGPT and the corresponding AI-generated responses used during the development process.
+ChatGPT was used to assist with developing, organizing, and refining the Executive Recommendation. The following appendix documents four prompts submitted to ChatGPT and their corresponding AI-generated responses.
 
-## Prompt 1
+*Formatting note: Tables and headings have been formatted for Markdown, the visual dashboard has been transcribed into text, and interactive citations from the original response are not reproduced. References are retained as generated and have not been independently verified.*
+
+## Prompt 1: Interpretation of Analytical Findings
 
 ### Original Prompt
+
 Interpret the breast cancer screening analysis and summarize the key findings.
 
-### Original AI-Generated Response
-## Interpretation of Breast Cancer Screening Analysis
-The analysis examined breast cancer screening performance among 500 eligible patients to determine whether prior breast imaging completed outside the health system was associated with a lower likelihood of being documented as up to date on breast cancer screening. Overall, 76.4% (382 patients) were documented as up to date, while 23.6% (118 patients) were not.
-Key Findings
-Factor	Analytical Finding	Interpretation
-Prior outside-system imaging	No statistically significant association	The findings did not support the original hypothesis that patients with prior outside-system imaging were less likely to be documented as up to date.
-Rural residence	39.3% lower odds	Rural patients may face additional barriers to accessing preventive healthcare services.
-Annual wellness visit completion	56.8% higher odds	Annual wellness visits may provide opportunities to identify screening needs and coordinate preventive care.
-Missed appointments	26% lower odds per missed appointment	Missed appointments may indicate barriers to healthcare access, patient engagement, or continuity of care.
+#### Original AI-Generated Response
 
-## Implications for Healthcare Leadership
+#### Interpretation of Breast Cancer Screening Analysis
+
+The analysis examined breast cancer screening performance among 500 eligible patients to determine whether prior breast imaging completed outside the health system was associated with a lower likelihood of being documented as up to date on breast cancer screening. Overall, 76.4% (382 patients) were documented as up to date, while 23.6% (118 patients) were not.
+
+#### Key Findings
+
+| Factor | Analytical Finding | Interpretation |
+| --- | --- | --- |
+| Prior outside-system imaging | No statistically significant association | The findings did not support the original hypothesis that patients with prior outside-system imaging were less likely to be documented as up to date. |
+| Rural residence | 39.3% lower odds | Rural patients may face additional barriers to accessing preventive healthcare services. |
+| Annual wellness visit completion | 56.8% higher odds | Annual wellness visits may provide opportunities to identify screening needs and coordinate preventive care. |
+| Missed appointments | 26% lower odds per missed appointment | Missed appointments may indicate barriers to healthcare access, patient engagement, or continuity of care. |
+
+#### Implications for Healthcare Leadership
+
 Although the analysis did not statistically support the original hypothesis, the findings identified several opportunities for quality improvement. Healthcare leadership should consider prioritizing access to breast cancer screening in rural communities, incorporating screening assessments into annual wellness visits, and strengthening patient outreach and appointment follow-up processes.
 
 Potential interventions include mobile mammography services, partnerships with rural healthcare facilities, EHR-based screening reminders, and targeted outreach to patients with a history of missed appointments.
-Limitations of EHR-Derived Data
+
+#### Limitations of EHR-Derived Data
+
 An important limitation is that documented screening status may not accurately reflect actual screening completion. Patients may have received mammograms outside the health system without those results being incorporated into their electronic health records. Incomplete documentation, inconsistent data entry, and limitations in health information exchange could affect the accuracy of reported screening performance.
 
 Additionally, the observed relationships represent associations and do not establish causation. The reported odds should not be interpreted as equivalent changes in screening probability. Confidence intervals and p-values from the final regression output should also be reviewed to confirm the statistical significance and precision of each association.
-Overall Conclusion
+
+#### Overall Conclusion
+
 The findings suggest that healthcare access, preventive care utilization, and patient engagement are important areas for further investigation and quality improvement. Healthcare leadership should consider targeted interventions addressing these areas while strengthening EHR documentation and data exchange processes. Combining improvements in healthcare delivery with improvements in data quality could help reduce screening disparities and ensure that organizational quality measures more accurately reflect the care patients receive.
 
 This interpretation is based on the analytical findings provided and has not been independently validated against the original SAS dataset or complete regression output.
 
-## Prompt 2
+## Prompt 2: Evidence-Based Interventions
 
 ### Original Prompt
+
 Develop evidence-based interventions supported by the analytical findings and literature.
 
-## Original AI-Generated Response
-Evidence-Based Interventions for Improving Breast Cancer Screening
-Based on the analytical findings, healthcare leadership should prioritize interventions that address barriers to healthcare access, preventive care utilization, and patient engagement. Although prior outside-system imaging was not significantly associated with documented screening status, the findings related to rural residence, annual wellness visit completion, and missed appointments provide opportunities for targeted quality improvement.
-## 1. Improve Access to Breast Cancer Screening in Rural Communities
-Analytical finding: Rural patients had 39.3% lower odds of being documented as up to date on breast cancer screening.
+### Original AI-Generated Response
 
-Recommended interventions:
+#### Evidence-Based Interventions for Improving Breast Cancer Screening
+
+Based on the analytical findings, healthcare leadership should prioritize interventions that address barriers to healthcare access, preventive care utilization, and patient engagement. Although prior outside-system imaging was not significantly associated with documented screening status, the findings related to rural residence, annual wellness visit completion, and missed appointments provide opportunities for targeted quality improvement.
+
+#### 1. Improve Access to Breast Cancer Screening in Rural Communities
+
+**Analytical finding:** Rural patients had 39.3% lower odds of being documented as up to date on breast cancer screening.
+
+**Recommended interventions:**
 - Partner with local healthcare facilities to expand mammography services.
 - Implement mobile mammography programs in underserved rural communities.
 - Provide transportation assistance to patients experiencing difficulty accessing screening facilities.
 - Establish patient navigation services to assist with scheduling and identifying available resources.
 These interventions address potential geographic, transportation, and healthcare access barriers that may contribute to screening disparities.
 
-Expected outcome: Increased screening participation among rural patients and a reduction in the rural-urban screening gap.
-## 2. Incorporate Breast Cancer Screening into Annual Wellness Visits
-Analytical finding: Patients who completed an annual wellness visit had 56.8% higher odds of being documented as up to date on breast cancer screening.
+**Expected outcome:** Increased screening participation among rural patients and a reduction in the rural-urban screening gap.
 
-Recommended interventions:
+#### 2. Incorporate Breast Cancer Screening into Annual Wellness Visits
+
+**Analytical finding:** Patients who completed an annual wellness visit had 56.8% higher odds of being documented as up to date on breast cancer screening.
+
+**Recommended interventions:**
 - Implement EHR-based provider reminders for patients due for breast cancer screening.
 - Incorporate screening history reviews into annual wellness visit workflows.
 - Provide patient education regarding recommended screening intervals.
 - Assist patients with scheduling mammograms before completing their wellness visits.
 Annual wellness visits provide an opportunity for healthcare providers to identify preventive care needs, discuss screening recommendations, and address potential barriers to completion.
 
-Expected outcome: Fewer missed opportunities for preventive care and increased documented screening completion.
-## 3. Strengthen Patient Outreach and Follow-Up Processes
-Analytical finding: Each missed appointment was associated with a 26% decrease in the odds of being documented as up to date on breast cancer screening.
+**Expected outcome:** Fewer missed opportunities for preventive care and increased documented screening completion.
 
-Recommended interventions:
+#### 3. Strengthen Patient Outreach and Follow-Up Processes
+
+**Analytical finding:** Each missed appointment was associated with a 26% decrease in the odds of being documented as up to date on breast cancer screening.
+
+**Recommended interventions:**
 - Implement automated appointment reminders through telephone calls, text messages, and patient portals.
 - Conduct targeted outreach to patients with overdue screenings or repeated missed appointments.
 - Offer flexible scheduling and assistance with rescheduling appointments.
 - Assign designated staff to monitor outstanding referrals and abnormal imaging results.
 These interventions could help identify individual barriers to screening, improve patient engagement, and strengthen continuity of care.
 
-Expected outcome: Reduced missed appointment rates, improved screening participation, and more timely follow-up of abnormal imaging results.
-Supporting Evidence from the Literature
-The Community Preventive Services Task Force (CPSTF) recommends several evidence-based interventions to increase breast cancer screening participation.
-Evidence-based strategy	Supporting evidence
-Reducing structural barriers	Strong evidence supports reducing barriers through mobile mammography, transportation assistance, and alternative screening locations.
-Provider reminders	Evidence supports notifying healthcare providers when patients are due or overdue for mammography.
-Patient reminders	A systematic review found a median increase of 14 percentage points in mammography screening following reminder interventions.
-Patient navigation	Evidence supports navigation services to improve screening participation and advance health equity among underserved populations.
+**Expected outcome:** Reduced missed appointment rates, improved screening participation, and more timely follow-up of abnormal imaging results.
 
-Implementation Recommendations
+#### Supporting Evidence from the Literature
+
+The Community Preventive Services Task Force (CPSTF) recommends several evidence-based interventions to increase breast cancer screening participation.
+
+| Evidence-based strategy | Supporting evidence |
+| --- | --- |
+| Reducing structural barriers | Strong evidence supports reducing barriers through mobile mammography, transportation assistance, and alternative screening locations. |
+| Provider reminders | Evidence supports notifying healthcare providers when patients are due or overdue for mammography. |
+| Patient reminders | A systematic review found a median increase of 14 percentage points in mammography screening following reminder interventions. |
+| Patient navigation | Evidence supports navigation services to improve screening participation and advance health equity among underserved populations. |
+
+#### Implementation Recommendations
+
 Healthcare leadership should consider implementing these interventions through a phased approach. Initial efforts could focus on integrating provider reminders into existing EHR workflows and establishing targeted patient outreach programs. Additional resources could support partnerships with rural healthcare facilities, mobile mammography services, and patient navigation programs.
 
 The organization should monitor documented screening completion rates, rural-urban screening disparities, and missed appointment rates to evaluate intervention effectiveness.
-Conclusion
+
+#### Conclusion
+
 The analytical findings and supporting literature provide a rationale for investing in interventions that improve healthcare access, preventive care utilization, and patient engagement. Combining multiple evidence-based strategies could help the organization address screening disparities, improve continuity of care, and strengthen breast cancer screening performance.
 
 However, the observed associations do not establish causation, and the effectiveness of these interventions within the organization would need to be evaluated following implementation. Leadership should also consider implementation costs, staffing requirements, patient needs, and available organizational resources.
-References
+
+#### References
+
 Centers for Disease Control and Prevention. (2026, September 17). Reducing structural barriers planning guide. https://www.cdc.gov/cancer/php/ebi-planning-guides/reducing-structural-barriers-planning-guide.html
 
 Centers for Disease Control and Prevention. (2026, September 17). Client (patient) reminder planning guide. https://www.cdc.gov/cancer/php/ebi-planning-guides/client-reminder-planning-guide.html
@@ -108,124 +139,73 @@ Community Preventive Services Task Force. (2023). Cancer screening: Patient navi
 
 The recommendations are based on the supplied analytical findings and publicly available evidence-based guidance. The original SAS regression output and the assigned Sprague et al. article were not independently reviewed for this response.
 
-## Prompt 3
+## Prompt 3: EHR Infrastructure Improvements and Performance Metrics
 
 ### Original Prompt
+
 Recommend EHR infrastructure improvements and performance metrics.
 
-### Original AI-Generated Response
-Evidence-Based Interventions for Improving Breast Cancer Screening
-Based on the analytical findings, healthcare leadership should prioritize interventions that address barriers to healthcare access, preventive care utilization, and patient engagement. Although prior outside-system imaging was not significantly associated with documented screening status, the findings related to rural residence, annual wellness visit completion, and missed appointments provide opportunities for targeted quality improvement.
-1. Improve Access to Breast Cancer Screening in Rural Communities
-Analytical finding: Rural patients had 39.3% lower odds of being documented as up to date on breast cancer screening.
+#### Original AI-Generated Response
 
-Recommended interventions:
-- Partner with local healthcare facilities to expand mammography services.
-- Implement mobile mammography programs in underserved rural communities.
-- Provide transportation assistance to patients experiencing difficulty accessing screening facilities.
-- Establish patient navigation services to assist with scheduling and identifying available resources.
-These interventions address potential geographic, transportation, and healthcare access barriers that may contribute to screening disparities.
+#### EHR Infrastructure Improvements and Performance Metrics
 
-Expected outcome: Increased screening participation among rural patients and a reduction in the rural-urban screening gap.
-2. Incorporate Breast Cancer Screening into Annual Wellness Visits
-Analytical finding: Patients who completed an annual wellness visit had 56.8% higher odds of being documented as up to date on breast cancer screening.
-
-Recommended interventions:
-- Implement EHR-based provider reminders for patients due for breast cancer screening.
-- Incorporate screening history reviews into annual wellness visit workflows.
-- Provide patient education regarding recommended screening intervals.
-- Assist patients with scheduling mammograms before completing their wellness visits.
-Annual wellness visits provide an opportunity for healthcare providers to identify preventive care needs, discuss screening recommendations, and address potential barriers to completion.
-
-Expected outcome: Fewer missed opportunities for preventive care and increased documented screening completion.
-3. Strengthen Patient Outreach and Follow-Up Processes
-Analytical finding: Each missed appointment was associated with a 26% decrease in the odds of being documented as up to date on breast cancer screening.
-
-Recommended interventions:
-- Implement automated appointment reminders through telephone calls, text messages, and patient portals.
-- Conduct targeted outreach to patients with overdue screenings or repeated missed appointments.
-- Offer flexible scheduling and assistance with rescheduling appointments.
-- Assign designated staff to monitor outstanding referrals and abnormal imaging results.
-These interventions could help identify individual barriers to screening, improve patient engagement, and strengthen continuity of care.
-
-Expected outcome: Reduced missed appointment rates, improved screening participation, and more timely follow-up of abnormal imaging results.
-Supporting Evidence from the Literature
-The Community Preventive Services Task Force (CPSTF) recommends several evidence-based interventions to increase breast cancer screening participation.
-Evidence-based strategy	Supporting evidence
-Reducing structural barriers	Strong evidence supports reducing barriers through mobile mammography, transportation assistance, and alternative screening locations.
-Provider reminders	Evidence supports notifying healthcare providers when patients are due or overdue for mammography.
-Patient reminders	A systematic review found a median increase of 14 percentage points in mammography screening following reminder interventions.
-Patient navigation	Evidence supports navigation services to improve screening participation and advance health equity among underserved populations.
-
-
-Implementation Recommendations
-Healthcare leadership should consider implementing these interventions through a phased approach. Initial efforts could focus on integrating provider reminders into existing EHR workflows and establishing targeted patient outreach programs. Additional resources could support partnerships with rural healthcare facilities, mobile mammography services, and patient navigation programs.
-
-The organization should monitor documented screening completion rates, rural-urban screening disparities, and missed appointment rates to evaluate intervention effectiveness.
-Conclusion
-The analytical findings and supporting literature provide a rationale for investing in interventions that improve healthcare access, preventive care utilization, and patient engagement. Combining multiple evidence-based strategies could help the organization address screening disparities, improve continuity of care, and strengthen breast cancer screening performance.
-
-However, the observed associations do not establish causation, and the effectiveness of these interventions within the organization would need to be evaluated following implementation. Leadership should also consider implementation costs, staffing requirements, patient needs, and available organizational resources.
-References
-Centers for Disease Control and Prevention. (2026, September 17). Reducing structural barriers planning guide. https://www.cdc.gov/cancer/php/ebi-planning-guides/reducing-structural-barriers-planning-guide.html
-
-Centers for Disease Control and Prevention. (2026, September 17). Client (patient) reminder planning guide. https://www.cdc.gov/cancer/php/ebi-planning-guides/client-reminder-planning-guide.html
-
-Centers for Disease Control and Prevention. (2026, September 17). Provider reminder planning guide. https://www.cdc.gov/cancer/php/ebi-planning-guides/provider-reminder-planning-guide.html
-
-Community Preventive Services Task Force. (2023). Cancer screening: Patient navigation services to increase breast cancer screening and advance health equity. https://stacks.cdc.gov/view/cdc/164181/cdc_164181_DS3.pdf
-
-The recommendations are based on the supplied analytical findings and publicly available evidence-based guidance. The original SAS regression output and the assigned Sprague et al. article were not independently reviewed for this response.
-Prompt 3: EHR Infrastructure Improvements and Performance Metrics
-Original Prompt
-Recommend EHR infrastructure improvements and performance metrics.
-Original AI-Generated Response
-EHR Infrastructure Improvements and Performance Metrics
 Improving electronic health record (EHR) infrastructure is essential to ensuring that breast cancer screening data accurately reflects the care patients receive. Although the analysis did not identify a statistically significant association between prior outside-system imaging and documented screening status, incomplete records and limitations in health information exchange remain potential concerns for data quality, patient safety, and organizational performance.
-1. Standardize EHR Documentation
+
+#### 1. Standardize EHR Documentation
+
 The organization should establish standardized documentation practices to improve the accuracy, completeness, and consistency of breast cancer screening information.
 
-Recommended improvements include:
+**Recommended improvements include:**
 - Establishing structured fields for screening dates, imaging results, and follow-up status.
 - Documenting whether breast imaging was completed internally or at an outside healthcare facility.
 - Establishing procedures for reviewing and reconciling incomplete screening records.
 - Developing standardized workflows for documenting screening completion and outstanding referrals.
 These improvements would help distinguish patients who are overdue for screening from those who have completed screening elsewhere but whose records remain incomplete.
-2. Strengthen Health Information Exchange and Interoperability
+
+#### 2. Strengthen Health Information Exchange and Interoperability
+
 The organization should improve its ability to exchange patient information with external healthcare facilities, imaging centers, and other healthcare providers.
 
-Recommended improvements include:
+**Recommended improvements include:**
 - Expanding participation in health information exchange networks.
 - Establishing electronic interfaces with external imaging facilities where feasible.
 - Using interoperability standards, such as HL7 FHIR, to support structured information exchange.
 - Assigning responsibility for reviewing and reconciling externally received imaging records.
 Improved interoperability could reduce documentation gaps, prevent unnecessary duplicate screenings, and provide healthcare professionals with more complete information when making clinical decisions.
-3. Improve Clinical Decision Support and Patient Safety
+
+#### 3. Improve Clinical Decision Support and Patient Safety
+
 The organization should strengthen EHR-based clinical decision support tools to identify patients requiring screening or follow-up.
 
-Recommended improvements include:
+**Recommended improvements include:**
 - Implementing automated reminders for patients due or overdue for breast cancer screening.
 - Establishing alerts for abnormal imaging results and unfinished reports.
 - Developing closed-loop referral workflows that track imaging orders through completion, result review, and patient notification.
 - Routinely testing automated reporting processes and EHR templates for potential errors.
 These improvements could reduce missed opportunities for preventive care and minimize the risk of delayed diagnoses resulting from communication or documentation failures.
-4. Establish a Quality Monitoring Dashboard
+
+#### 4. Establish a Quality Monitoring Dashboard
+
 A centralized quality monitoring dashboard would allow healthcare leadership to evaluate breast cancer screening performance, identify disparities, and monitor the effectiveness of quality improvement initiatives.
 
 The dashboard should allow authorized users to examine screening performance by rurality, age, insurance type, annual wellness visit completion, and missed appointment history. It should also identify missing external imaging records, outstanding referrals, and unresolved abnormal imaging results.
 
 Regular data validation, role-based access controls, and appropriate privacy and security safeguards should be incorporated into the dashboard's design.
-Recommended Performance Metrics
-Performance metric	Measurement	Desired direction
-Documented breast cancer screening completion rate	Percentage of eligible patients documented as up to date on screening	Increase
-Rural-urban screening gap	Absolute percentage-point difference between rural and urban documented screening rates	Decrease
-Missed appointment rate	Percentage of scheduled appointments classified as no-shows	Decrease
-Annual wellness visit completion rate	Percentage of eligible patients who complete an annual wellness visit during the measurement period	Increase
-External imaging reconciliation rate	Percentage of identified external imaging records successfully reconciled within the EHR	Increase
-Abnormal imaging follow-up rate	Percentage of abnormal imaging results receiving appropriate follow-up within an established timeframe	Increase
-EHR documentation completeness rate	Percentage of applicable patient records containing all required screening documentation fields	Increase
 
-Priority Metrics for Healthcare Leadership
+#### Recommended Performance Metrics
+
+| Performance metric | Measurement | Desired direction |
+| --- | --- | --- |
+| Documented breast cancer screening completion rate | Percentage of eligible patients documented as up to date on screening | Increase |
+| Rural-urban screening gap | Absolute percentage-point difference between rural and urban documented screening rates | Decrease |
+| Missed appointment rate | Percentage of scheduled appointments classified as no-shows | Decrease |
+| Annual wellness visit completion rate | Percentage of eligible patients who complete an annual wellness visit during the measurement period | Increase |
+| External imaging reconciliation rate | Percentage of identified external imaging records successfully reconciled within the EHR | Increase |
+| Abnormal imaging follow-up rate | Percentage of abnormal imaging results receiving appropriate follow-up within an established timeframe | Increase |
+| EHR documentation completeness rate | Percentage of applicable patient records containing all required screening documentation fields | Increase |
+
+#### Priority Metrics for Healthcare Leadership
+
 Although all seven metrics could support quality improvement, leadership should initially prioritize three metrics that directly align with the analytical findings:
 
 Documented breast cancer screening completion rate
@@ -243,27 +223,36 @@ Missed appointment rate (desired direction: decrease)
 Baseline requires confirmation
 
 Leadership should review these metrics quarterly over the next year, compare performance against established baseline values, and adjust interventions as needed. Numerical improvement targets should be established after reviewing baseline performance, available resources, and organizational priorities.
-Conclusion
+
+#### Conclusion
+
 Investing in standardized EHR documentation, interoperability, clinical decision support, and quality monitoring infrastructure could improve the reliability of breast cancer screening data while supporting patient safety and preventive care initiatives. These improvements would provide healthcare leadership with more accurate information to identify disparities, allocate resources, and evaluate organizational performance.
 
 The recommended infrastructure improvements and performance metrics are based on the supplied analytical findings and general health informatics principles. The organization's existing EHR capabilities, implementation costs, interoperability limitations, and complete SAS output have not been independently evaluated. Therefore, the feasibility of these recommendations and appropriate performance targets would require additional organizational assessment.
 
-## Prompt 4
+## Prompt 4: Executive Recommendation
 
 ### Original Prompt
+
 Develop an executive recommendation for the Chief Quality Officer and Quality Improvement Committee.
 
-### Original AI-Generated Response
-Executive Recommendation
+#### Original AI-Generated Response
+
+#### Executive Recommendation
+
 To: Chief Quality Officer and Quality Improvement Committee
 Subject: Improving Breast Cancer Screening Performance and EHR Data Reliability
-Summary of Findings
+
+#### Summary of Findings
+
 The analysis evaluated breast cancer screening performance among 500 eligible patients to determine whether prior breast imaging completed outside the health system was associated with documented screening status. Of the patients included in the study, 76.4% were documented as up to date on breast cancer screening, while 23.6% were not.
 
 Although the findings did not support the original hypothesis regarding outside-system imaging, the analysis identified three factors that warrant leadership attention. Rural patients had 39.3% lower odds of being documented as up to date, patients who completed an annual wellness visit had 56.8% higher odds, and each missed appointment was associated with a 26% decrease in the odds of being documented as up to date.
 
 These findings suggest that healthcare access, preventive care utilization, and patient engagement are important areas for quality improvement. However, documented screening status does not necessarily reflect actual screening completion, particularly when external imaging records are incomplete or unavailable.
-Recommended Interventions
+
+#### Recommended Interventions
+
 Healthcare leadership should prioritize three interventions that directly align with the analytical findings.
 
 Improve access to breast cancer screening in rural communities. The organization should consider partnering with rural healthcare facilities, implementing mobile mammography services, and providing transportation assistance. These initiatives could reduce geographic and structural barriers that may prevent patients from completing recommended screenings.
@@ -273,7 +262,9 @@ Integrate breast cancer screening into annual wellness visits. Healthcare provid
 Strengthen patient outreach and follow-up. The organization should establish targeted outreach programs for patients with overdue screenings or a history of missed appointments. Automated reminders, personalized telephone calls, flexible scheduling, and patient navigation services could help address barriers to screening participation.
 
 These recommendations are consistent with evidence-based strategies supporting patient reminders, provider reminders, patient navigation, and the reduction of structural barriers to cancer screening.
-Data Infrastructure Recommendations
+
+#### Data Infrastructure Recommendations
+
 The organization should invest in EHR infrastructure that supports accurate documentation, interoperability, and patient safety. Standardized documentation fields should capture screening dates, imaging results, outside-system imaging, and follow-up status.
 
 Strengthening health information exchange with external imaging facilities could improve the availability of patient records and help distinguish patients who have not completed screening from those whose screening results have not been incorporated into the EHR.
@@ -281,18 +272,23 @@ Strengthening health information exchange with external imaging facilities could
 Additionally, leadership should establish procedures for validating automated reporting processes, monitoring unfinished imaging reports, and tracking abnormal results through appropriate follow-up. These measures could reduce the risk of communication failures and delayed diagnoses.
 
 A centralized quality monitoring dashboard should also be developed to provide leadership with timely information about screening performance, healthcare disparities, documentation gaps, and outstanding follow-up needs.
-Measuring Success
-The Quality Improvement Committee should monitor the following performance metrics to evaluate the effectiveness of the recommended interventions.
-Performance metric	Baseline	Desired direction
-Documented breast cancer screening completion rate	76.4%	Increase
-Rural-urban screening gap	Requires confirmation	Decrease
-Missed appointment rate	Requires confirmation	Decrease
-External imaging reconciliation rate	Requires establishment	Increase
-Timely follow-up of abnormal imaging results	Requires establishment	Increase
 
+#### Measuring Success
+
+The Quality Improvement Committee should monitor the following performance metrics to evaluate the effectiveness of the recommended interventions.
+
+| Performance metric | Baseline | Desired direction |
+| --- | --- | --- |
+| Documented breast cancer screening completion rate | 76.4% | Increase |
+| Rural-urban screening gap | Requires confirmation | Decrease |
+| Missed appointment rate | Requires confirmation | Decrease |
+| External imaging reconciliation rate | Requires establishment | Increase |
+| Timely follow-up of abnormal imaging results | Requires establishment | Increase |
 
 Leadership should review performance quarterly over the next year. Numerical improvement targets should be established after confirming baseline performance and assessing organizational resources.
-Final Recommendation
+
+#### Final Recommendation
+
 The Chief Quality Officer and Quality Improvement Committee should invest organizational resources in targeted breast cancer screening interventions and EHR infrastructure improvements. Initial investments should prioritize provider reminders, patient outreach, standardized documentation, and quality monitoring. Additional resources should support rural healthcare partnerships, mobile mammography services, and improved interoperability based on organizational needs and feasibility.
 
 Although the analysis did not establish a statistically significant relationship between prior outside-system imaging and documented screening status, the findings provide a rationale for addressing potential barriers to preventive care and patient engagement.
@@ -300,5 +296,7 @@ Although the analysis did not establish a statistically significant relationship
 A coordinated approach that combines healthcare access improvements with reliable EHR documentation could help reduce screening disparities, improve patient safety, and strengthen the accuracy of organizational quality measures. Leadership should continue evaluating intervention effectiveness and adjust resource allocation based on measurable outcomes.
 
 The ultimate goal is not only to increase breast cancer screening participation but also to ensure that organizational data accurately reflects the care patients receive, regardless of where that care is provided.
-Limitations and Considerations
+
+#### Limitations and Considerations
+
 The recommendations are based on the supplied analytical findings and general evidence-based quality improvement strategies. The observed associations do not establish causation. The complete SAS regression output, confidence intervals, statistical significance of individual predictors, organizational budget, existing EHR capabilities, and implementation costs have not been independently evaluated. These factors should be reviewed before establishing specific performance targets or making final resource allocation decisions.
