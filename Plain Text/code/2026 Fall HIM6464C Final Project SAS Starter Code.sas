@@ -82,11 +82,7 @@ ods text='^{style [fontweight=bold fontsize=12pt]
 Data Preparation and Formats
 }';
 
-ods text=' ';
-
-ods text='Data were reviewed using PROC CONTENTS and PROC FREQ to verify variable coding, completeness, and distribution characteristics.';
-
-ods text=' ';
+ods text='Data was reviewed using PROC CONTENTS and PROC FREQ to verify variable coding, completeness, and distribution characteristics.';
 
 ods text='Variable labels were applied to improve readability, and a custom format was created for No_Show_History to provide descriptive reporting categories.';
 
@@ -410,40 +406,31 @@ significantly associated with screening compliance.
 
 ods text=' ';
 
+ods text=' ';
 
 /*************************************************************************/
-/* PART 3: EHR DATA VALIDITY                                         */
+/* PART 3: EHR DATA VALIDITY                                             */
 /*************************************************************************/
 
 ods text = "
 ^{style [fontweight=bold fontsize=14pt] EHR Data Validity Assessment}
-
-In evaluating this dataset, administrative variables generated within a clinic's own scheduling and billing systems, 
-such as age, insurance type, annual Wellness visit completion, and missed appointment history, are highly likely to 
-be captured accurately. However, variables that depend on patient self-reporting or fragmented health information networks, 
-specifically whether a patient had prior imaging outside the system or completed follow-up care, are prone to being incomplete or 
-inconsistently documented. Furthermore, we must consider that EHR data can sometimes be outright inaccurate due to system flaws. 
-For example, a Harvard case study highlighted how an EHR automation error defaulted an interrupted, unfinalized mammogram 
-report to normal, which sent the wrong result to the patient and delayed her breast cancer diagnosis by 18 months. 
-This kind of automated error, combined with missing clinical context like breast density, imaging scores, and travel 
-distance to facilities, introduces a decent amount of bias to the data. This missing information deflates reported 
-breast cancer screening rates, making organizational quality reports look much worse than reality because patients 
-getting mammograms at outside facilities are not being credited.
-
-Missing these prior mammogram reports from outside the health system also negatively impacts patient safety 
-and healthcare costs. Without previous baseline images for comparison, radiologists are forced to be overly careful, 
-which can drive up callback rates and lead to unnecessary repeat imaging studies. As noted in the article on rural 
-breast cancer control, rural facilities already struggle with poorer diagnostic specificity and higher false positive 
-rates with potential delays in biopsy procedures. Missing prior records only worsens these issues by exposing patients 
-to avoidable duplicate radiation, unnecessary stress, and the financial burden of repeated testing. Additionally, as 
-the Harvard case study demonstrated, when EHR systems fail to accurately capture or communicate abnormal findings 
-patients can suffer great physical harm. Ultimately because we cannot reliably track outside imaging, coordinate 
-care across different facilities, or fully trust EHR automations without verification, the overall validity of 
-the datasets findings is compromised. Even though the adjusted logistic regression showed that outside imaging 
-wasn't statistically significant, this finding is likely inaccurate due to the massive data gaps and potential 
-automation flaws in the EHR.
 ";
 
+ods text=' ';
+
+ods text = "
+In evaluating this dataset, administrative variables generated within a clinic's own scheduling and billing systems, such as age, insurance type, annual wellness visit completion, and missed appointment history, are highly likely to be captured accurately. However, variables that depend on patient self-reporting or fragmented health information networks, specifically whether a patient had prior imaging outside the system or completed follow-up care, are prone to being incomplete or inconsistently documented.
+
+Furthermore, we must consider that EHR data can sometimes be inaccurate due to system flaws. For example, a Harvard case study highlighted how an EHR automation error defaulted an interrupted, unfinalized mammogram report to normal, which sent the wrong result to the patient and delayed a breast cancer diagnosis by 18 months. This kind of automated error, combined with missing clinical context such as breast density, imaging scores, and travel distance to facilities, introduces bias into the data. Missing information can underestimate breast cancer screening rates because patients receiving mammograms at outside facilities are not always credited in the health system's records.
+
+Missing prior mammogram reports from outside the health system can also negatively impact patient safety and healthcare costs. Without previous baseline images for comparison, radiologists may order additional imaging studies, increasing callback rates and potentially exposing patients to unnecessary testing and financial burden. Additionally, as demonstrated in the Harvard case study, failures in EHR documentation and communication can delay diagnosis and treatment.
+
+Although the adjusted logistic regression model found that prior imaging completed outside the health system was not a statistically significant predictor of screening status, gaps in external imaging data and potential EHR documentation errors may affect the validity of these findings. Overall, because outside imaging may not be consistently captured, coordinated across organizations, or verified within the EHR, the validity of the dataset and resulting quality measures may be compromised.
+";
+
+ods text = " ";
+
+ods text=' ';
 
 
 /*************************************************************************/
@@ -475,6 +462,8 @@ ods text='While the findings did not statistically support the original hypothes
 ods text='Patients living in rural areas had significantly lower odds of being documented as up to date on breast cancer screening. Patients who completed an annual wellness visit had higher odds of being documented as up to date. Additionally, each missed appointment was associated with lower odds of being documented as up to date on breast cancer screening (Davis et al., 2026).';
 
 ods text='These findings suggest that healthcare access, preventive care utilization, and patient engagement may play important roles in documented breast cancer screening compliance. Focusing improvement efforts on these areas could help the health system address screening gaps and improve preventive care among eligible patients.';
+
+ods text=' ';
 
 ods text=' ';
 
@@ -539,6 +528,8 @@ ods text='The findings indicate that rurality, annual wellness visit completion,
 
 ods text=' ';
 
+ods text=' ';
+
 ods text='^{style [fontweight=bold fontsize=14pt]
 AI Evaluation
 }';
@@ -584,6 +575,8 @@ ods text=' ';
 /*************************************************************************/
 /* APPENDIX A: GENERATIVE AI PROMPTS AND OUTPUTS                         */
 /*************************************************************************/
+
+ods text=' ';
 
 ods escapechar='^';
 
@@ -713,5 +706,7 @@ ods text='This interpretation is based on the analytical findings provided and h
 /*************************************************************************/
 /* CLOSE ODS                                                            */
 /*************************************************************************/
+
+ods html close;
 
 ods html close;
