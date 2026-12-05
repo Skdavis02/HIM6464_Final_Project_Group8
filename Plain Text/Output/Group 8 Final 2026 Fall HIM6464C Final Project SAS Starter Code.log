@@ -1,0 +1,1327 @@
+ 
+ 1          OPTIONS NONOTES NOSTIMER NOSOURCE NOSYNTAXCHECK;
+ NOTE: ODS statements in the SAS Studio environment may disable some output features.
+ 69         
+ 70         /*************************************************************************/
+ 71         /* HIM 6464C Final Project                                               */
+ 72         /* Evidence-Based Quality Improvement Analytics Project                  */
+ 73         /*************************************************************************/
+ 74         
+ 75         /* Name(s): Sydni Davis, Julia Parys, & Ketwana Smith */
+ 76         
+ 77         /* Group #: 8 */
+ 78         
+ 79         /* GitHub URL:
+ 80            https://github.com/Skdavis02/HIM6464_Final_Project_Group8
+ 81         */
+ 82         
+ 83         /* Research Question:
+ 84            Among patients eligible for breast cancer screening,
+ 85            are those with prior breast imaging completed outside
+ 86            the health system less likely to be documented as
+ 87            up-to-date on breast cancer screening after adjusting
+ 88            for age, insurance type, rurality, annual wellness visit
+ 89            completion, and no-show history?
+ 90         */
+ 91         
+ 92         /*************************************************************************/
+ 93         /* LIBNAME STATEMENT                                                     */
+ 94         /*************************************************************************/
+ 95         
+ 96         libname final "/home/u64291420";
+ NOTE: Libref FINAL was successfully assigned as follows: 
+       Engine:        V9 
+       Physical Name: /home/u64291420
+ 97         
+ 98         /*************************************************************************/
+ 99         /* ODS HTML SETUP                                                        */
+ 100        /*************************************************************************/
+ 101        
+ 102        ods html
+ 103           path="/home/u64291420"
+ 104           file="Final_Project.html"
+ 105           style=htmlblue;
+ NOTE: Writing HTML Body file: Final_Project.html
+ 106        
+ 107        title;
+ 108        footnote;
+ 109        
+ 110        
+ 111        /*************************************************************************/
+ 112        /* PART 1: RESEARCH QUESTION                                             */
+ 113        /*************************************************************************/
+ 114        
+ 115        ods text='^{style [fontweight=bold fontsize=14pt]
+ 116        Research Question
+ 117        }';
+ 118        
+ 119        ods text=' ';
+ 120        
+ 121        ods text='^{style [fontweight=bold fontsize=12pt]
+ 122        Research Question
+ 123        }';
+ 124        
+ 125        ods text='Among patients eligible for breast cancer screening, are those with prior breast imaging completed outside the
+ 125      ! health system less likely to be documented as up-to-date on breast cancer screening after adjusting for age, insurance
+ 125      ! type, rurality, annual wellness visit completion, and no-show history?';
+ 126        
+ 127        ods text=' ';
+ 128        
+ 129        ods text='^{style [fontweight=bold fontsize=12pt]
+ 130        Hypothesis
+ 131        }';
+ 132        
+ 133        ods text='Patients with prior breast imaging completed outside the health system will have lower odds of being documented
+ 133      !  as up-to-date on breast cancer screening compared with patients without prior outside-system imaging after adjusting for
+ 133      !  age, insurance type, rurality, annual wellness visit completion, and no-show history.';
+ 134        
+ 135        ods text=' ';
+ 136        
+ 137        
+ 138        /*************************************************************************/
+ 139        /* PART 2: ANALYSIS                                                      */
+ 140        /*************************************************************************/
+ 141        
+ 142        ods text=' ';
+ 143        
+ 144        ods text='^{style [fontweight=bold fontsize=14pt]
+ 145        Methods
+ 146        }';
+ 147        
+ 148        ods text=' ';
+ 149        
+ 150        ods text='^{style [fontweight=bold fontsize=12pt]
+ 151        Data Preparation and Formats
+ 152        }';
+ 153        
+ 154        ods text='Data were reviewed using PROC CONTENTS and PROC FREQ to verify variable coding, completeness, and distribution
+ 154      ! characteristics.';
+ 155        
+ 156        ods text='Variable labels were applied to improve readability, and a custom format was created for No_Show_History to
+ 156      ! provide descriptive reporting categories.';
+ 157        
+ 158        ods text=' ';
+ 159        
+ 160        /* Review Dataset Structure */
+ 161        
+ 162        proc contents data=final.bc;
+ NOTE: Data file FINAL.BC.DATA is in a format that is native to another host, or the file encoding does not match the session 
+       encoding. Cross Environment Data Access will be used, which might require additional CPU resources and might reduce 
+       performance.
+ 163        run;
+ 
+ NOTE: PROCEDURE CONTENTS used (Total process time):
+       real time           0.04 seconds
+       user cpu time       0.04 seconds
+       system cpu time     0.00 seconds
+       memory              2420.57k
+       OS Memory           33960.00k
+       Timestamp           12/05/2026 12:17:21 PM
+       Step Count                        68  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     335
+       Page Swaps                        0
+       Voluntary Context Switches        5
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           248
+       
+ 
+ 164        
+ 165        /* Review Variable Distributions */
+ 166        
+ 167        proc freq data=final.bc;
+ NOTE: Data file FINAL.BC.DATA is in a format that is native to another host, or the file encoding does not match the session 
+       encoding. Cross Environment Data Access will be used, which might require additional CPU resources and might reduce 
+       performance.
+ 168        
+ 169           tables
+ 170              Up_To_Date_Screening
+ 171              Prior_Imaging_Outside_System
+ 172              Insurance
+ 173              Rural_Urban
+ 174              Annual_Wellness_Visit
+ 175              No_Show_History
+ 176              / missing;
+ 177        
+ 178        run;
+ 
+ NOTE: There were 500 observations read from the data set FINAL.BC.
+ NOTE: PROCEDURE FREQ used (Total process time):
+       real time           0.04 seconds
+       user cpu time       0.05 seconds
+       system cpu time     0.01 seconds
+       memory              1301.50k
+       OS Memory           34216.00k
+       Timestamp           12/05/2026 12:17:21 PM
+       Step Count                        69  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     136
+       Page Swaps                        0
+       Voluntary Context Switches        19
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           296
+       
+ 
+ 179        
+ 180        /* Create Formats */
+ 181        
+ 182        proc format;
+ 183        
+ 184           value noshowfmt
+ 185              0 = "0 Missed Appointments"
+ 186              1 = "1 Missed Appointment"
+ 187              2 = "2 Missed Appointments";
+ NOTE: Format NOSHOWFMT is already on the library WORK.FORMATS.
+ NOTE: Format NOSHOWFMT has been output.
+ 188        
+ 189        run;
+ 
+ NOTE: PROCEDURE FORMAT used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              243.57k
+       OS Memory           34212.00k
+       Timestamp           12/05/2026 12:17:21 PM
+       Step Count                        70  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     16
+       Page Swaps                        0
+       Voluntary Context Switches        1
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           24
+       
+ 
+ 190        
+ 191        /* Apply Labels and Formats */
+ 192        
+ 193        data bc_data;
+ 194        
+ 195           set final.bc;
+ NOTE: Data file FINAL.BC.DATA is in a format that is native to another host, or the file encoding does not match the session 
+       encoding. Cross Environment Data Access will be used, which might require additional CPU resources and might reduce 
+       performance.
+ 196        
+ 197           label
+ 198              Patient_ID                    = "Patient Identifier"
+ 199              Age                           = "Patient Age (Years)"
+ 200              Race_Ethnicity                = "Race/Ethnicity"
+ 201              Insurance                     = "Primary Insurance Type"
+ 202              Rural_Urban                   = "Residence Classification"
+ 203              Clinic_ID                     = "Clinic Identifier"
+ 204              Annual_Wellness_Visit         = "Annual Wellness Visit Completed"
+ 205              No_Show_History               = "Number of Missed Appointments"
+ 206              PCP_Assigned                  = "Primary Care Provider Assigned"
+ 207              Reminder_Sent                 = "Screening Reminder Sent"
+ 208              Up_To_Date_Screening          = "Up-to-Date on Breast Cancer Screening"
+ 209              Prior_Imaging_Outside_System  = "Prior Imaging Completed Outside Health System"
+ 210              Prior_Imaging_Available       = "Prior Imaging Available to Clinicians"
+ 211              Callback_Required             = "Callback Required After Screening"
+ 212              Additional_Imaging            = "Additional Imaging Performed"
+ 213              Biopsy_Recommended            = "Biopsy Recommended"
+ 214              Follow_Up_Completed           = "Follow-Up Completed"
+ 215              HIE_Connected                 = "Health Information Exchange Connected"
+ 216              Imaging_Record_Complete       = "Imaging Record Complete"
+ 217              EHR_Data_Validated            = "Electronic Health Record Data Validated"
+ 218              Missed_Screening_Opportunity  = "Missed Screening Opportunity"
+ 219              Potential_Data_Quality_Issue  = "Potential Data Quality Issue";
+ 220        
+ 221           format No_Show_History noshowfmt.;
+ 222        
+ 223        run;
+ 
+ NOTE: There were 500 observations read from the data set FINAL.BC.
+ NOTE: The data set WORK.BC_DATA has 500 observations and 22 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.00 seconds
+       memory              1210.35k
+       OS Memory           34472.00k
+       Timestamp           12/05/2026 12:17:21 PM
+       Step Count                        71  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     66
+       Page Swaps                        0
+       Voluntary Context Switches        16
+       Involuntary Context Switches      1
+       Block Input Operations            0
+       Block Output Operations           272
+       
+ 
+ 224        
+ 225        
+ 226        /*************************************************************************/
+ 227        /* TABLE 1: DESCRIPTIVE ANALYSIS                                         */
+ 228        /*************************************************************************/
+ 229        
+ 230        title;
+ 231        
+ 232        ods text='^{style [fontweight=bold fontsize=12pt]
+ 233        Table 1. Study Population Characteristics
+ 234        }';
+ 235        
+ 236        ods text=' ';
+ 237        
+ 238        ods text='Table 1 summarizes the demographic and healthcare utilization characteristics of patients included in the
+ 238      ! breast cancer screening analysis.';
+ 239        
+ 240        /* Age Summary */
+ 241        
+ 242        proc means data=bc_data n mean std min max;
+ 243        
+ 244           var Age;
+ 245        
+ 246        run;
+ 
+ NOTE: There were 500 observations read from the data set WORK.BC_DATA.
+ NOTE: PROCEDURE MEANS used (Total process time):
+       real time           0.01 seconds
+       user cpu time       0.01 seconds
+       system cpu time     0.00 seconds
+       memory              6854.68k
+       OS Memory           40652.00k
+       Timestamp           12/05/2026 12:17:21 PM
+       Step Count                        72  Switch Count  1
+       Page Faults                       0
+       Page Reclaims                     1668
+       Page Swaps                        0
+       Voluntary Context Switches        22
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           0
+       
+ 
+ 247        
+ 248        /* Categorical Variables */
+ 249        
+ 250        proc freq data=bc_data;
+ 251        
+ 252           tables
+ 253              Race_Ethnicity
+ 254              Insurance
+ 255              Rural_Urban
+ 256              Annual_Wellness_Visit
+ 257              No_Show_History
+ 258              PCP_Assigned
+ 259              Reminder_Sent
+ 260              Up_To_Date_Screening
+ 261              Prior_Imaging_Outside_System
+ 262              / nocum;
+ 263        
+ 264        run;
+ 
+ NOTE: There were 500 observations read from the data set WORK.BC_DATA.
+ NOTE: PROCEDURE FREQ used (Total process time):
+       real time           0.05 seconds
+       user cpu time       0.06 seconds
+       system cpu time     0.00 seconds
+       memory              1112.60k
+       OS Memory           34732.00k
+       Timestamp           12/05/2026 12:17:21 PM
+       Step Count                        73  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     122
+       Page Swaps                        0
+       Voluntary Context Switches        16
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           296
+       
+ 
+ 265        
+ 266        /* Narrative Interpretation */
+ 267        
+ 268        ods text=' ';
+ 269        
+ 270        ods text='The study population included 500 patients eligible for breast cancer screening. Patient demographic,
+ 270      ! insurance, geographic, and healthcare utilization characteristics are summarized above. The descriptive analysis provides
+ 270      !  context for evaluating factors associated with breast cancer screening compliance, including prior imaging completed
+ 270      ! outside the health system.';
+ 271        
+ 272        data Table1_StudyPopulation;
+ 273        
+ 274           set bc_data;
+ 275        
+ 276           keep
+ 277              Age
+ 278              Race_Ethnicity
+ 279              Insurance
+ 280              Rural_Urban
+ 281              Annual_Wellness_Visit
+ 282              No_Show_History
+ 283              Up_To_Date_Screening
+ 284              Prior_Imaging_Outside_System;
+ 285        
+ 286        run;
+ 
+ NOTE: There were 500 observations read from the data set WORK.BC_DATA.
+ NOTE: The data set WORK.TABLE1_STUDYPOPULATION has 500 observations and 8 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              978.85k
+       OS Memory           34732.00k
+       Timestamp           12/05/2026 12:17:21 PM
+       Step Count                        74  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     106
+       Page Swaps                        0
+       Voluntary Context Switches        13
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           264
+       
+ 
+ 287        
+ 288        proc export
+ 289           data=Table1_StudyPopulation
+ 290           outfile="/home/u64291420/Table1_StudyPopulation.csv"
+ 291           dbms=csv
+ 292           replace;
+ 293        
+ 294        run;
+ 
+ NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update mode. Temporary parameter values will be saved to 
+ WORK.PARMS.PARMS.SLIST.
+ 295         /**********************************************************************
+ 296         *   PRODUCT:   SAS
+ 297         *   VERSION:   9.4
+ 298         *   CREATOR:   External File Interface
+ 299         *   DATE:      05DEC26
+ 300         *   DESC:      Generated SAS Datastep Code
+ 301         *   TEMPLATE SOURCE:  (None Specified.)
+ 302         ***********************************************************************/
+ 303            data _null_;
+ 304            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+ 305            %let _EFIREC_ = 0;     /* clear export record count macro variable */
+ 306            file '/home/u64291420/Table1_StudyPopulation.csv' delimiter=',' DSD DROPOVER lrecl=32767;
+ 307            if _n_ = 1 then        /* write column names or labels */
+ 308             do;
+ 309               put
+ 310                  "Age"
+ 311               ','
+ 312                  "Race_Ethnicity"
+ 313               ','
+ 314                  "Insurance"
+ 315               ','
+ 316                  "Rural_Urban"
+ 317               ','
+ 318                  "Annual_Wellness_Visit"
+ 319               ','
+ 320                  "No_Show_History"
+ 321               ','
+ 322                  "Up_To_Date_Screening"
+ 323               ','
+ 324                  "Prior_Imaging_Outside_System"
+ 325               ;
+ 326             end;
+ 327           set  TABLE1_STUDYPOPULATION   end=EFIEOD;
+ 328               format Age best12. ;
+ 329               format Race_Ethnicity $8. ;
+ 330               format Insurance $10. ;
+ 331               format Rural_Urban $5. ;
+ 332               format Annual_Wellness_Visit $3. ;
+ 333               format No_Show_History noshowfmt21. ;
+ 334               format Up_To_Date_Screening $3. ;
+ 335               format Prior_Imaging_Outside_System $3. ;
+ 336             do;
+ 337               EFIOUT + 1;
+ 338               put Age @;
+ 339               put Race_Ethnicity $ @;
+ 340               put Insurance $ @;
+ 341               put Rural_Urban $ @;
+ 342               put Annual_Wellness_Visit $ @;
+ 343               put No_Show_History @;
+ 344               put Up_To_Date_Screening $ @;
+ 345               put Prior_Imaging_Outside_System $ ;
+ 346               ;
+ 347             end;
+ 348            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+ 349            if EFIEOD then call symputx('_EFIREC_',EFIOUT);
+ 350            run;
+ 
+ NOTE: The file '/home/u64291420/Table1_StudyPopulation.csv' is:
+       Filename=/home/u64291420/Table1_StudyPopulation.csv,
+       Owner Name=u64291420,Group Name=oda,
+       Access Permission=-rw-r--r--,
+       Last Modified=05Dec2026:07:17:21
+ 
+ NOTE: 501 records were written to the file '/home/u64291420/Table1_StudyPopulation.csv'.
+       The minimum record length was 53.
+       The maximum record length was 128.
+ NOTE: There were 500 observations read from the data set WORK.TABLE1_STUDYPOPULATION.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              9221.42k
+       OS Memory           40476.00k
+       Timestamp           12/05/2026 12:17:21 PM
+       Step Count                        75  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     92
+       Page Swaps                        0
+       Voluntary Context Switches        7
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           72
+       
+ 
+ 500 records created in /home/u64291420/Table1_StudyPopulation.csv from TABLE1_STUDYPOPULATION.
+   
+   
+ NOTE: "/home/u64291420/Table1_StudyPopulation.csv" file was successfully created.
+ NOTE: PROCEDURE EXPORT used (Total process time):
+       real time           0.03 seconds
+       user cpu time       0.03 seconds
+       system cpu time     0.00 seconds
+       memory              9221.42k
+       OS Memory           40736.00k
+       Timestamp           12/05/2026 12:17:21 PM
+       Step Count                        75  Switch Count  7
+       Page Faults                       0
+       Page Reclaims                     1192
+       Page Swaps                        0
+       Voluntary Context Switches        69
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           112
+       
+ 
+ 351        
+ 352        
+ 353        /*************************************************************************/
+ 354        /* TABLE 2: RESEARCH QUESTION ANALYSIS                                   */
+ 355        /*************************************************************************/
+ 356        
+ 357        title1
+ 358           "Table 2. Association Between Prior Imaging Outside the Health System and Screening Status";
+ 359        
+ 360        proc freq data=bc_data;
+ 361        
+ 362           tables
+ 363              Prior_Imaging_Outside_System *
+ 364              Up_To_Date_Screening
+ 365              / chisq;
+ 366        
+ 367        run;
+ 
+ NOTE: There were 500 observations read from the data set WORK.BC_DATA.
+ NOTE: PROCEDURE FREQ used (Total process time):
+       real time           0.03 seconds
+       user cpu time       0.03 seconds
+       system cpu time     0.00 seconds
+       memory              1740.23k
+       OS Memory           35760.00k
+       Timestamp           12/05/2026 12:17:21 PM
+       Step Count                        76  Switch Count  4
+       Page Faults                       0
+       Page Reclaims                     189
+       Page Swaps                        0
+       Voluntary Context Switches        30
+       Involuntary Context Switches      1
+       Block Input Operations            0
+       Block Output Operations           752
+       
+ 
+ 368        
+ 369        ods text="
+ 370        Table 2 presents the relationship between prior imaging completed outside the health system and up-to-date breast cancer
+ 370      ! screening status. The chi-square test did not identify a statistically significant association between prior
+ 370      ! outside-system imaging and documented screening status (p=0.5046).
+ 371        ";
+ 372        
+ 373        /*************************************************************************/
+ 374        /* GRAPH 1: SCREENING STATUS BY PRIOR OUTSIDE IMAGING                    */
+ 375        /*************************************************************************/
+ 376        
+ 377        title1
+ 378           "Figure 1. Breast Cancer Screening Status by Prior Imaging Outside the Health System";
+ 379        
+ 380        proc sgplot data=bc_data;
+ 381        
+ 382           vbar Prior_Imaging_Outside_System /
+ 383              group=Up_To_Date_Screening
+ 384              groupdisplay=cluster
+ 385              datalabel;
+ 386        
+ 387           xaxis label="Prior Imaging Outside Health System";
+ 388           yaxis label="Number of Patients";
+ 389        
+ 390        run;
+ 
+ NOTE: PROCEDURE SGPLOT used (Total process time):
+       real time           0.15 seconds
+       user cpu time       0.05 seconds
+       system cpu time     0.02 seconds
+       memory              14503.57k
+       OS Memory           46896.00k
+       Timestamp           12/05/2026 12:17:22 PM
+       Step Count                        77  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     3649
+       Page Swaps                        0
+       Voluntary Context Switches        242
+       Involuntary Context Switches      3
+       Block Input Operations            0
+       Block Output Operations           680
+       
+ NOTE: There were 500 observations read from the data set WORK.BC_DATA.
+ 
+ 391        
+ 392        
+ 393        ods text="
+ 394        Figure 1 displays the distribution of breast cancer
+ 395        screening status among patients with and without prior
+ 396        imaging completed outside the health system. This figure
+ 397        provides an initial visual assessment of the relationship
+ 398        between external imaging history and documented screening
+ 399        compliance.
+ 400        ";
+ 401        
+ 402        proc freq data=bc_data noprint;
+ 403        
+ 404           tables
+ 405              Prior_Imaging_Outside_System *
+ 406              Up_To_Date_Screening
+ 407              / out=Table2_ResearchQuestion;
+ 408        
+ 409        run;
+ 
+ NOTE: There were 500 observations read from the data set WORK.BC_DATA.
+ NOTE: The data set WORK.TABLE2_RESEARCHQUESTION has 4 observations and 4 variables.
+ NOTE: PROCEDURE FREQ used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              1961.15k
+       OS Memory           47292.00k
+       Timestamp           12/05/2026 12:17:22 PM
+       Step Count                        78  Switch Count  10
+       Page Faults                       0
+       Page Reclaims                     379
+       Page Swaps                        0
+       Voluntary Context Switches        65
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           1320
+       
+ 
+ 410        
+ 411        proc export
+ 412           data=Table2_ResearchQuestion
+ 413           outfile="/home/u64291420/Table2_ResearchQuestion.csv"
+ 414           dbms=csv
+ 415           replace;
+ 416        run;
+ 
+ NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update mode. Temporary parameter values will be saved to 
+ WORK.PARMS.PARMS.SLIST.
+ 417         /**********************************************************************
+ 418         *   PRODUCT:   SAS
+ 419         *   VERSION:   9.4
+ 420         *   CREATOR:   External File Interface
+ 421         *   DATE:      05DEC26
+ 422         *   DESC:      Generated SAS Datastep Code
+ 423         *   TEMPLATE SOURCE:  (None Specified.)
+ 424         ***********************************************************************/
+ 425            data _null_;
+ 426            %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+ 427            %let _EFIREC_ = 0;     /* clear export record count macro variable */
+ 428            file '/home/u64291420/Table2_ResearchQuestion.csv' delimiter=',' DSD DROPOVER lrecl=32767;
+ 429            if _n_ = 1 then        /* write column names or labels */
+ 430             do;
+ 431               put
+ 432                  "Prior_Imaging_Outside_System"
+ 433               ','
+ 434                  "Up_To_Date_Screening"
+ 435               ','
+ 436                  "COUNT"
+ 437               ','
+ 438                  "PERCENT"
+ 439               ;
+ 440             end;
+ 441           set  TABLE2_RESEARCHQUESTION   end=EFIEOD;
+ 442               format Prior_Imaging_Outside_System $3. ;
+ 443               format Up_To_Date_Screening $3. ;
+ 444               format COUNT best12. ;
+ 445               format PERCENT best12. ;
+ 446             do;
+ 447               EFIOUT + 1;
+ 448               put Prior_Imaging_Outside_System $ @;
+ 449               put Up_To_Date_Screening $ @;
+ 450               put COUNT @;
+ 451               put PERCENT ;
+ 452               ;
+ 453             end;
+ 454            if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+ 455            if EFIEOD then call symputx('_EFIREC_',EFIOUT);
+ 456            run;
+ 
+ NOTE: The file '/home/u64291420/Table2_ResearchQuestion.csv' is:
+       Filename=/home/u64291420/Table2_ResearchQuestion.csv,
+       Owner Name=u64291420,Group Name=oda,
+       Access Permission=-rw-r--r--,
+       Last Modified=05Dec2026:07:17:22
+ 
+ NOTE: 5 records were written to the file '/home/u64291420/Table2_ResearchQuestion.csv'.
+       The minimum record length was 13.
+       The maximum record length was 63.
+ NOTE: There were 4 observations read from the data set WORK.TABLE2_RESEARCHQUESTION.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              9203.60k
+       OS Memory           52252.00k
+       Timestamp           12/05/2026 12:17:22 PM
+       Step Count                        79  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     89
+       Page Swaps                        0
+       Voluntary Context Switches        6
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           16
+       
+ 
+ 4 records created in /home/u64291420/Table2_ResearchQuestion.csv from TABLE2_RESEARCHQUESTION.
+   
+   
+ NOTE: "/home/u64291420/Table2_ResearchQuestion.csv" file was successfully created.
+ NOTE: PROCEDURE EXPORT used (Total process time):
+       real time           0.03 seconds
+       user cpu time       0.03 seconds
+       system cpu time     0.00 seconds
+       memory              9203.60k
+       OS Memory           52512.00k
+       Timestamp           12/05/2026 12:17:22 PM
+       Step Count                        79  Switch Count  7
+       Page Faults                       0
+       Page Reclaims                     1334
+       Page Swaps                        0
+       Voluntary Context Switches        70
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           32
+       
+ 
+ 457        
+ 458        
+ 459        /*************************************************************************/
+ 460        /* GRAPH 2: BREAST CANCER SCREENING STATUS BY ANNUAL WELLNESS VISIT      */
+ 461        /*************************************************************************/
+ 462        
+ 463        title1
+ 464           "Figure 2. Breast Cancer Screening Status by Annual Wellness Visit Completion";
+ 465        
+ 466        proc sgplot data=bc_data;
+ 467        
+ 468           vbar Annual_Wellness_Visit /
+ 469              group=Up_To_Date_Screening
+ 470              groupdisplay=cluster
+ 471              datalabel;
+ 472        
+ 473           xaxis label="Annual Wellness Visit Completion";
+ 474           yaxis label="Number of Patients";
+ 475        
+ 476        run;
+ 
+ NOTE: PROCEDURE SGPLOT used (Total process time):
+       real time           0.12 seconds
+       user cpu time       0.05 seconds
+       system cpu time     0.00 seconds
+       memory              2441.32k
+       OS Memory           48820.00k
+       Timestamp           12/05/2026 12:17:22 PM
+       Step Count                        80  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     837
+       Page Swaps                        0
+       Voluntary Context Switches        231
+       Involuntary Context Switches      3
+       Block Input Operations            0
+       Block Output Operations           536
+       
+ NOTE: There were 500 observations read from the data set WORK.BC_DATA.
+ 
+ 477        
+ 478        ods text="
+ 479        Figure 2 displays breast cancer screening status among
+ 480        patients who did and did not complete an annual wellness
+ 481        visit during the measurement period. Completion of an
+ 482        annual wellness visit may influence preventive care
+ 483        utilization, including adherence to recommended breast
+ 484        cancer screening guidelines.
+ 485        ";
+ 486        
+ 487        
+ 488        /*************************************************************************/
+ 489        /* CRUDE LOGISTIC REGRESSION                                             */
+ 490        /*************************************************************************/
+ 491        
+ 492        title1 "Crude Logistic Regression";
+ 493        
+ 494        proc logistic data=bc_data descending;
+ 495        
+ 496           class
+ 497              Prior_Imaging_Outside_System (ref='No')
+ 498              / param=ref;
+ 499        
+ 500           model Up_To_Date_Screening =
+ 501              Prior_Imaging_Outside_System;
+ 502        
+ 503        run;
+ 
+ NOTE: PROC LOGISTIC is modeling the probability that Up_To_Date_Screening='Yes'.
+ NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+ NOTE: There were 500 observations read from the data set WORK.BC_DATA.
+ NOTE: PROCEDURE LOGISTIC used (Total process time):
+       real time           0.06 seconds
+       user cpu time       0.06 seconds
+       system cpu time     0.01 seconds
+       memory              2739.42k
+       OS Memory           48312.00k
+       Timestamp           12/05/2026 12:17:22 PM
+       Step Count                        81  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     193
+       Page Swaps                        0
+       Voluntary Context Switches        3
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           128
+       
+ 
+ 504        
+ 505        ods text="
+ 506        The crude logistic regression model examined the
+ 507        association between prior breast imaging completed
+ 508        outside the health system and up-to-date breast cancer
+ 509        screening status. Patients with prior outside-system
+ 510        imaging had lower odds of being documented as up-to-date
+ 511        on breast cancer screening compared with patients
+ 512        without prior outside-system imaging (OR=0.853,
+ 513        95% CI: 0.534-1.362). However, this association was
+ 514        not statistically significant (p=0.5049), suggesting
+ 515        that prior outside-system imaging alone was not
+ 516        associated with screening documentation status in the
+ 517        unadjusted model.
+ 518        ";
+ 519        
+ 520        
+ 521        /*************************************************************************/
+ 522        /* ADJUSTED LOGISTIC REGRESSION                                          */
+ 523        /*************************************************************************/
+ 524        
+ 525        title1 "Adjusted Logistic Regression";
+ 526        
+ 527        proc logistic data=bc_data descending;
+ 528        
+ 529           class
+ 530              Prior_Imaging_Outside_System (ref='No')
+ 531              Insurance                    (ref='Commercial')
+ 532              Rural_Urban                  (ref='Urban')
+ 533              Annual_Wellness_Visit        (ref='No')
+ 534              / param=ref;
+ 535        
+ 536           model Up_To_Date_Screening =
+ 537              Prior_Imaging_Outside_System
+ 538              Age
+ 539              Insurance
+ 540              Rural_Urban
+ 541              Annual_Wellness_Visit
+ 542              No_Show_History;
+ 543        
+ 544        run;
+ 
+ NOTE: PROC LOGISTIC is modeling the probability that Up_To_Date_Screening='Yes'.
+ NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+ NOTE: There were 500 observations read from the data set WORK.BC_DATA.
+ NOTE: PROCEDURE LOGISTIC used (Total process time):
+       real time           0.08 seconds
+       user cpu time       0.08 seconds
+       system cpu time     0.00 seconds
+       memory              2257.45k
+       OS Memory           48312.00k
+       Timestamp           12/05/2026 12:17:22 PM
+       Step Count                        82  Switch Count  0
+       Page Faults                       0
+       Page Reclaims                     200
+       Page Swaps                        0
+       Voluntary Context Switches        3
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           96
+       
+ 
+ 545        
+ 546        ods text="
+ 547        The adjusted logistic regression model examined the
+ 548        association between prior imaging completed outside the
+ 549        health system and up-to-date breast cancer screening
+ 550        status after controlling for age, insurance type,
+ 551        rurality, annual wellness visit completion, and no-show
+ 552        history. Prior imaging completed outside the health
+ 553        system was not significantly associated with screening
+ 554        status (OR=0.842, 95% CI: 0.519-1.365, p=0.4852).
+ 555        
+ 556        Several adjustment variables demonstrated significant
+ 557        associations with screening status. Patients who
+ 558        completed an annual wellness visit had greater odds of
+ 559        being up-to-date on breast cancer screening (OR=1.568,
+ 560        95% CI: 1.008-2.441, p=0.0461).
+ 561        
+ 562        Rurality (OR=0.607,
+ 563        95% CI: 0.393-0.937, p=0.0240) and no-show history
+ 564        (OR=0.740, 95% CI: 0.565-0.969, p=0.0288) were also
+ 565        significantly associated with screening compliance.
+ 566        ";
+ 567        
+ 568        ods text=' ';
+ 569        
+ 570        
+ 571        /*************************************************************************/
+ 572        /* RESULTS SUMMARY                                                       */
+ 573        /*************************************************************************/
+ 574        
+ 575        ods text=' ';
+ 576        
+ 577        ods text='^{style [fontweight=bold fontsize=12pt]
+ 578        Results Summary
+ 579        }';
+ 580        
+ 581        ods text='The primary analysis did not identify a statistically significant association between prior imaging completed
+ 581      ! outside the health system and documented breast cancer screening status. However, annual wellness visit completion,
+ 581      ! rurality, and no-show history were significantly associated with screening compliance and may represent important targets
+ 581      !  for quality improvement interventions.';
+ 582        
+ 583        ods text=' ';
+ 584        
+ 585        /*************************************************************************/
+ 586        /* PART 3: EHR DATA VALIDITY                                             */
+ 587        /*************************************************************************/
+ 588        
+ 589        ods text=' ';
+ 590        
+ 591        ods text = "
+ 592        ^{style [fontweight=bold fontsize=14pt] EHR Data Validity Assessment}
+ 593        ";
+ 594        
+ 595        ods text=' ';
+ 596        
+ 597        ods text = "
+ 598        In evaluating this dataset, administrative variables generated within a clinic's own scheduling and billing systems, such
+ 598      !  as age, insurance type, annual wellness visit completion, and missed appointment history, are highly likely to be
+ 598      ! captured accurately. However, variables that depend on patient self-reporting or fragmented health information networks,
+ 598      ! specifically whether a patient had prior imaging outside the system or completed follow-up care, are prone to being
+ 598      ! incomplete or inconsistently documented.
+ 599        
+ 600        Furthermore, we must consider that EHR data can sometimes be inaccurate due to system flaws. For example, a Harvard case
+ 600      ! study highlighted how an EHR automation error defaulted an interrupted, unfinalized mammogram report to normal, which
+ 600      ! sent the wrong result to the patient and delayed a breast cancer diagnosis by 18 months. This kind of automated error,
+ 600      ! combined with missing clinical context such as breast density, imaging scores, and travel distance to facilities,
+ 600      ! introduces bias into the data. Missing information can underestimate breast cancer screening rates because patients
+ 600      ! receiving mammograms at outside facilities are not always credited in the health system's records.
+ 601        
+ 602        Missing prior mammogram reports from outside the health system can also negatively impact patient safety and healthcare
+ 602      ! costs. Without previous baseline images for comparison, radiologists may order additional imaging studies, increasing
+ 602      ! callback rates and potentially exposing patients to unnecessary testing and financial burden. Additionally, as
+ 602      ! demonstrated in the Harvard case study, failures in EHR documentation and communication can delay diagnosis and
+ 602      ! treatment.
+ 603        
+ 604        Although the adjusted logistic regression model found that prior imaging completed outside the health system was not a
+ 604      ! statistically significant predictor of screening status, gaps in external imaging data and potential EHR documentation
+ 604      ! errors may affect the validity of these findings. Overall, because outside imaging may not be consistently captured,
+ 604      ! coordinated across organizations, or verified within the EHR, the validity of the dataset and resulting quality measures
+ 604      ! may be compromised.
+ NOTE: The quoted string currently being processed has become more than 2000 bytes long.  You might have unbalanced quotation marks.
+ 605        ";
+ 606        
+ 607        ods text = " ";
+ 608        
+ 609        ods text=' ';
+ 610        
+ 611        
+ 612        /*************************************************************************/
+ 613        /* PART 4: EXECUTIVE RECOMMENDATION                                      */
+ 614        /*************************************************************************/
+ 615        
+ 616        ods escapechar='^';
+ 617        
+ 618        ods text=' ';
+ 619        
+ 620        ods text='^{style [fontweight=bold fontsize=14pt]
+ 621        Executive Recommendation
+ 622        }';
+ 623        
+ 624        ods text=' ';
+ 625        
+ 626        ods text='^{style [fontweight=bold fontsize=12pt]
+ 627        Summary of Findings
+ 628        }';
+ 629        
+ 630        ods text='The analysis examined whether patients who previously completed breast imaging outside the health system were
+ 630      ! less likely to be documented as up to date on breast cancer screening.';
+ 631        
+ 632        ods text='Of the 500 patients included in the study, 76.4% were documented as up to date, while 23.6% were not.';
+ 633        
+ 634        ods text='Although patients with prior outside-system imaging had slightly lower documented screening rates than those
+ 634      ! without outside-system imaging, the difference was not statistically significant. This finding remained consistent after
+ 634      ! adjusting for age, insurance type, rurality, annual wellness visit completion, and no-show history (Davis et al., 2026).'
+ 634      ! ;
+ 635        
+ 636        ods text='While the findings did not statistically support the original hypothesis, the analysis identified three other
+ 636      ! factors that deserve the attention of healthcare leadership.';
+ 637        
+ 638        ods text='Patients living in rural areas had significantly lower odds of being documented as up to date on breast cancer
+ 638      ! screening. Patients who completed an annual wellness visit had higher odds of being documented as up to date.
+ 638      ! Additionally, each missed appointment was associated with lower odds of being documented as up to date on breast cancer
+ 638      ! screening (Davis et al., 2026).';
+ 639        
+ 640        ods text='These findings suggest that healthcare access, preventive care utilization, and patient engagement may play
+ 640      ! important roles in documented breast cancer screening compliance. Focusing improvement efforts on these areas could help
+ 640      ! the health system address screening gaps and improve preventive care among eligible patients.';
+ 641        
+ 642        ods text=' ';
+ 643        
+ 644        ods text=' ';
+ 645        
+ 646        ods text='^{style [fontweight=bold fontsize=12pt]
+ 647        Recommended Interventions
+ 648        }';
+ 649        
+ 650        ods text=' ';
+ 651        
+ 652        ods text='^{style [fontweight=bold fontsize=12pt]
+ 653        Improve Access to Breast Cancer Screening in Rural Communities
+ 654        }';
+ 655        
+ 656        ods text='The organization should consider partnering with local healthcare facilities and offering mobile mammography
+ 656      ! services in rural communities.';
+ 657        
+ 658        ods text='Our analysis found that rural patients had significantly lower odds of being documented as up to date on breast
+ 658      !  cancer screening (Davis et al., 2026).';
+ 659        
+ 660        ods text='Sprague et al. (2021) identified travel distance and limited access to healthcare services as barriers to
+ 660      ! breast cancer care in rural areas. Bringing screening services closer to patients could reduce transportation barriers,
+ 660      ! increase screening participation, and help address disparities between rural and urban populations.';
+ 661        
+ 662        ods text=' ';
+ 663        
+ 664        ods text='^{style [fontweight=bold fontsize=12pt]
+ 665        Incorporate Breast Cancer Screening into Annual Wellness Visits
+ 666        }';
+ 667        
+ 668        ods text='Patients who completed an annual wellness visit had 56.8% higher odds of being documented as up to date on
+ 668      ! breast cancer screening (Davis et al., 2026).';
+ 669        
+ 670        ods text='The organization should use these visits as an opportunity to review screening history, educate patients, and
+ 670      ! schedule mammograms when needed.';
+ 671        
+ 672        ods text='EHR reminders could also notify providers when patients are due for screening. The Centers for Disease Control
+ 672      ! and Prevention (CDC, 2026b) supports the use of provider reminders to increase screening participation.';
+ 673        
+ 674        ods text='This approach could reduce missed opportunities for preventive care.';
+ 675        
+ 676        ods text=' ';
+ 677        
+ 678        ods text='^{style [fontweight=bold fontsize=12pt]
+ 679        Strengthen Patient Outreach and Follow-Up Processes
+ 680        }';
+ 681        
+ 682        ods text='Each missed appointment was associated with a 26% decrease in the odds of being documented as up to date on
+ 682      ! breast cancer screening (Davis et al., 2026).';
+ 683        
+ 684        ods text='The organization should implement an EHR-based follow-up system that identifies patients with overdue
+ 684      ! screenings or missed appointments.';
+ 685        
+ 686        ods text='Automated reminders, personal phone calls, and scheduling assistance could help patients overcome barriers to
+ 686      ! completing screenings.';
+ 687        
+ 688        ods text='The CDC (2026a) identifies patient reminders as an effective strategy for increasing cancer screening
+ 688      ! participation.';
+ 689        
+ 690        ods text='Assigning staff to monitor outstanding referrals and abnormal imaging results could also improve continuity of
+ 690      ! care and reduce the risk of delayed diagnoses.';
+ 691        
+ 692        ods text=' ';
+ 693        
+ 694        ods text='^{style [fontweight=bold fontsize=12pt]
+ 695        Conclusion
+ 696        }';
+ 697        
+ 698        ods text='The findings indicate that rurality, annual wellness visit completion, and no-show history are important
+ 698      ! factors associated with documented breast cancer screening status. Healthcare leadership should prioritize interventions
+ 698      ! that improve access to care, strengthen patient engagement, and support preventive screening efforts. Continued
+ 698      ! monitoring and evaluation of these initiatives will help ensure sustainable improvements in screening performance and
+ 698      ! data quality.';
+ 699        
+ 700        
+ 701        /*************************************************************************/
+ 702        /* PART 5: AI EVALUATION                                                 */
+ 703        /*************************************************************************/
+ 704        
+ 705        ods text=' ';
+ 706        
+ 707        ods text=' ';
+ 708        
+ 709        ods text='^{style [fontweight=bold fontsize=14pt]
+ 710        AI Evaluation
+ 711        }';
+ 712        
+ 713        ods text=' ';
+ 714        
+ 715        ods text='^{style [fontweight=bold fontsize=12pt]
+ 716        Selection of AI Tool
+ 717        }';
+ 718        
+ 719        ods text='I selected ChatGPT to assist with developing the Executive Recommendation based on my experience comparing
+ 719      ! ChatGPT, Microsoft Copilot, and Claude earlier in the semester.';
+ 720        
+ 721        ods text='Although all three platforms provided useful information, I felt that ChatGPT did the best job of organizing
+ 721      ! information, explaining key findings, and connecting related topics.';
+ 722        
+ 723        ods text='For this project, ChatGPT helped organize our analytical findings, develop recommendations based on those
+ 723      ! findings, and present the information in a way that would be appropriate for the Chief Quality Officer and the
+ 723      ! organization''s Quality Improvement Committee.';
+ 724        
+ 725        ods text='It also helped identify opportunities to strengthen the recommendations by connecting our findings to existing
+ 725      ! literature, EHR documentation practices, and patient safety concerns.';
+ 726        
+ 727        ods text='Overall, the output was appropriate for the intended audience because it focused on the major findings and
+ 727      ! actionable recommendations rather than overwhelming leadership with technical or statistical information.';
+ 728        
+ 729        ods text=' ';
+ 730        
+ 731        ods text='^{style [fontweight=bold fontsize=12pt]
+ 732        Human Review and Verification
+ 733        }';
+ 734        
+ 735        ods text='Although ChatGPT was helpful throughout this process, the output still required human review and verification.'
+ 735      ! ;
+ 736        
+ 737        ods text='One area that needed additional attention was the distinction between actual breast cancer screening completion
+ 737      !  and documented screening status within the EHR. This distinction is important because incomplete records do not
+ 737      ! necessarily mean that a patient has not completed screening.';
+ 738        
+ 739        ods text='Statistical findings, interpretations, and references also required verification to ensure that the
+ 739      ! recommendations accurately reflected our analysis and the supporting literature.';
+ 740        
+ 741        ods text='Another potential concern was that AI could overstate the relationship between variables or present an
+ 741      ! association as causation.';
+ 742        
+ 743        ods text='Throughout the process, I reviewed and revised the AI-generated content to ensure that it aligned with our
+ 743      ! findings and the purpose of the project.';
+ 744        
+ 745        ods text='This experience reinforced the importance of using generative AI as a supporting tool rather than a replacement
+ 745      !  for human judgment, critical thinking, and data validation.';
+ 746        
+ 747        ods text=' ';
+ 748        
+ 749        
+ 750        
+ 751        /*************************************************************************/
+ 752        /* APPENDIX A: GENERATIVE AI PROMPTS AND OUTPUTS                         */
+ 753        /*************************************************************************/
+ 754        
+ 755        ods text=' ';
+ 756        
+ 757        ods escapechar='^';
+ 758        
+ 759        ods text='^{style [fontweight=bold fontsize=14pt]
+ 760        Appendix A: Generative AI Prompts and Outputs
+ 761        }';
+ 762        
+ 763        ods text=' ';
+ 764        
+ 765        ods text='^{style [fontweight=bold fontsize=12pt]
+ 766        Purpose of AI Use
+ 767        }';
+ 768        
+ 769        ods text='ChatGPT was used to assist with developing, organizing, and refining the Executive Recommendation. The
+ 769      ! following appendix documents four prompts submitted to ChatGPT and their corresponding AI-generated responses.';
+ 770        
+ 771        ods text='Formatting note: Tables and headings have been formatted for Markdown, the visual dashboard has been
+ 771      ! transcribed into text, and interactive citations from the original response are not reproduced. References are retained
+ 771      ! as generated and have not been independently verified.';
+ 772        
+ 773        
+ 774        /*************************************************************************/
+ 775        /* PROMPT 1: INTERPRETATION OF ANALYTICAL FINDINGS                       */
+ 776        /*************************************************************************/
+ 777        
+ 778        ods text=' ';
+ 779        
+ 780        ods text='^{style [fontweight=bold fontsize=12pt]
+ 781        Prompt 1: Interpretation of Analytical Findings
+ 782        }';
+ 783        
+ 784        ods text=' ';
+ 785        
+ 786        ods text='^{style [fontweight=bold fontsize=11pt]
+ 787        Original Prompt
+ 788        }';
+ 789        
+ 790        ods text='Interpret the breast cancer screening analysis and summarize the key findings.';
+ 791        
+ 792        ods text=' ';
+ 793        
+ 794        ods text='^{style [fontweight=bold fontsize=11pt]
+ 795        Original AI-Generated Response
+ 796        }';
+ 797        
+ 798        ods text=' ';
+ 799        
+ 800        ods text='^{style [fontweight=bold fontsize=11pt]
+ 801        Interpretation of Breast Cancer Screening Analysis
+ 802        }';
+ 803        
+ 804        ods text='The analysis examined breast cancer screening performance among 500 eligible patients to determine whether
+ 804      ! prior breast imaging completed outside the health system was associated with a lower likelihood of being documented as up
+ 804      !  to date on breast cancer screening. Overall, 76.4% (382 patients) were documented as up to date, while 23.6% (118
+ 804      ! patients) were not.';
+ 805        
+ 806        ods text=' ';
+ 807        
+ 808        ods text='^{style [fontweight=bold fontsize=11pt]
+ 809        Key Findings
+ 810        }';
+ 811        
+ 812        data work.ai_appendix_table1;
+ 813        
+ 814           length c1 c2 c3 $600;
+ 815        
+ 816           c1 = 'Prior outside-system imaging';
+ 817           c2 = 'No statistically significant association';
+ 818           c3 = 'The findings did not support the original hypothesis that patients with prior outside-system imaging were less
+ 818      ! likely to be documented as up to date.';
+ 819           output;
+ 820        
+ 821           c1 = 'Rural residence';
+ 822           c2 = '39.3% lower odds';
+ 823           c3 = 'Rural patients may face additional barriers to accessing preventive healthcare services.';
+ 824           output;
+ 825        
+ 826           c1 = 'Annual wellness visit completion';
+ 827           c2 = '56.8% higher odds';
+ 828           c3 = 'Annual wellness visits may provide opportunities to identify screening needs and coordinate preventive care.';
+ 829           output;
+ 830        
+ 831           c1 = 'Missed appointments';
+ 832           c2 = '26% lower odds per missed appointment';
+ 833           c3 = 'Missed appointments may indicate barriers to healthcare access, patient engagement, or continuity of care.';
+ 834           output;
+ 835        
+ 836        run;
+ 
+ NOTE: The data set WORK.AI_APPENDIX_TABLE1 has 4 observations and 3 variables.
+ NOTE: DATA statement used (Total process time):
+       real time           0.00 seconds
+       user cpu time       0.00 seconds
+       system cpu time     0.00 seconds
+       memory              680.46k
+       OS Memory           47272.00k
+       Timestamp           12/05/2026 12:17:22 PM
+       Step Count                        83  Switch Count  2
+       Page Faults                       0
+       Page Reclaims                     79
+       Page Swaps                        0
+       Voluntary Context Switches        12
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           272
+       
+ 
+ 837        
+ 838        proc report
+ 839           data=work.ai_appendix_table1
+ 840           nowd
+ 841           style(report)=[width=100%];
+ 842        
+ 843           columns c1 c2 c3;
+ 844        
+ 845           define c1 / display 'Factor';
+ 846           define c2 / display 'Analytical Finding';
+ 847           define c3 / display 'Interpretation';
+ 848        
+ 849        run;
+ 
+ NOTE: There were 4 observations read from the data set WORK.AI_APPENDIX_TABLE1.
+ NOTE: PROCEDURE REPORT used (Total process time):
+       real time           0.01 seconds
+       user cpu time       0.02 seconds
+       system cpu time     0.00 seconds
+       memory              6434.51k
+       OS Memory           52384.00k
+       Timestamp           12/05/2026 12:17:22 PM
+       Step Count                        84  Switch Count  1
+       Page Faults                       0
+       Page Reclaims                     1402
+       Page Swaps                        0
+       Voluntary Context Switches        12
+       Involuntary Context Switches      0
+       Block Input Operations            0
+       Block Output Operations           240
+       
+ 
+ 850        
+ 851        ods text=' ';
+ 852        
+ 853        ods text='^{style [fontweight=bold fontsize=11pt]
+ 854        Implications for Healthcare Leadership
+ 855        }';
+ 856        
+ 857        ods text='Although the analysis did not statistically support the original hypothesis, the findings identified several
+ 857      ! opportunities for quality improvement. Healthcare leadership should consider prioritizing access to breast cancer
+ 857      ! screening in rural communities, incorporating screening assessments into annual wellness visits, and strengthening
+ 857      ! patient outreach and appointment follow-up processes.';
+ 858        
+ 859        ods text='Potential interventions include mobile mammography services, partnerships with rural healthcare facilities,
+ 859      ! EHR-based screening reminders, and targeted outreach to patients with a history of missed appointments.';
+ 860        
+ 861        ods text=' ';
+ 862        
+ 863        ods text='^{style [fontweight=bold fontsize=11pt]
+ 864        Limitations of EHR-Derived Data
+ 865        }';
+ 866        
+ 867        ods text='An important limitation is that documented screening status may not accurately reflect actual screening
+ 867      ! completion. Patients may have received mammograms outside the health system without those results being incorporated into
+ 867      !  their electronic health records. Incomplete documentation, inconsistent data entry, and limitations in health
+ 867      ! information exchange could affect the accuracy of reported screening performance.';
+ 868        
+ 869        ods text='Additionally, the observed relationships represent associations and do not establish causation. The reported
+ 869      ! odds should not be interpreted as equivalent changes in screening probability. Confidence intervals and p-values from the
+ 869      !  final regression output should also be reviewed to confirm the statistical significance and precision of each
+ 869      ! association.';
+ 870        
+ 871        ods text=' ';
+ 872        
+ 873        ods text='^{style [fontweight=bold fontsize=11pt]
+ 874        Overall Conclusion
+ 875        }';
+ 876        
+ 877        ods text='The findings suggest that healthcare access, preventive care utilization, and patient engagement are important
+ 877      ! areas for further investigation and quality improvement. Healthcare leadership should consider targeted interventions
+ 877      ! addressing these areas while strengthening EHR documentation and data exchange processes. Combining improvements in
+ 877      ! healthcare delivery with improvements in data quality could help reduce screening disparities and ensure that
+ 877      ! organizational quality measures more accurately reflect the care patients receive.';
+ 878        
+ 879        ods text='This interpretation is based on the analytical findings provided and has not been independently validated
+ 879      ! against the original SAS dataset or complete regression output.';
+ 880        
+ 881        
+ 882        /*************************************************************************/
+ 883        /* CLOSE ODS                                                            */
+ 884        /*************************************************************************/
+ 885        
+ 886        ods html close;
+ 887        
+ 888        OPTIONS NONOTES NOSTIMER NOSOURCE NOSYNTAXCHECK;
+ 898        
