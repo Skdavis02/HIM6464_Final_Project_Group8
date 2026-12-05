@@ -424,7 +424,7 @@ be captured accurately. However, variables that depend on patient self-reporting
 specifically whether a patient had prior imaging outside the system or completed follow-up care, are prone to being incomplete or 
 inconsistently documented. Furthermore, we must consider that EHR data can sometimes be outright inaccurate due to system flaws. 
 For example, a Harvard case study highlighted how an EHR automation error defaulted an interrupted, unfinalized mammogram 
-report to “normal”, which sent the wrong result to the patient and delayed her breast cancer diagnosis by 18 months. 
+report to normal, which sent the wrong result to the patient and delayed her breast cancer diagnosis by 18 months. 
 This kind of automated error, combined with missing clinical context like breast density, imaging scores, and travel 
 distance to facilities, introduces a decent amount of bias to the data. This missing information deflates reported 
 breast cancer screening rates, making organizational quality reports look much worse than reality because patients 
