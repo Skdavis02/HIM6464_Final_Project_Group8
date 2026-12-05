@@ -1,10 +1,4 @@
-Team Members: 
-
-Sydni Davis
-
-Julia Parys
-
-Ketwana Smith
+Team Members: Sydni Davis, Julia Parys, & Ketwana Smith
 
 
 Research Question: 
