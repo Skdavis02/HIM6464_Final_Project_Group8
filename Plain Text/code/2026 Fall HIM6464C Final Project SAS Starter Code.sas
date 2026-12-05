@@ -82,7 +82,7 @@ ods text='^{style [fontweight=bold fontsize=12pt]
 Data Preparation and Formats
 }';
 
-ods text='Data was reviewed using PROC CONTENTS and PROC FREQ to verify variable coding, completeness, and distribution characteristics.';
+ods text='Data were reviewed using PROC CONTENTS and PROC FREQ to verify variable coding, completeness, and distribution characteristics.';
 
 ods text='Variable labels were applied to improve readability, and a custom format was created for No_Show_History to provide descriptive reporting categories.';
 
@@ -242,11 +242,7 @@ proc freq data=bc_data;
 run;
 
 ods text="
-Table 2 presents the relationship between prior imaging
-completed outside the health system and up-to-date breast
-cancer screening status. A chi-square test was performed
-to evaluate whether screening status differed between
-patients with and without prior outside-system imaging.
+Table 2 presents the relationship between prior imaging completed outside the health system and up-to-date breast cancer screening status. The chi-square test did not identify a statistically significant association between prior outside-system imaging and documented screening status (p=0.5046).
 ";
 
 /*************************************************************************/
@@ -406,11 +402,26 @@ significantly associated with screening compliance.
 
 ods text=' ';
 
+
+/*************************************************************************/
+/* RESULTS SUMMARY                                                       */
+/*************************************************************************/
+
+ods text=' ';
+
+ods text='^{style [fontweight=bold fontsize=12pt]
+Results Summary
+}';
+
+ods text='The primary analysis did not identify a statistically significant association between prior imaging completed outside the health system and documented breast cancer screening status. However, annual wellness visit completion, rurality, and no-show history were significantly associated with screening compliance and may represent important targets for quality improvement interventions.';
+
 ods text=' ';
 
 /*************************************************************************/
 /* PART 3: EHR DATA VALIDITY                                             */
 /*************************************************************************/
+
+ods text=' ';
 
 ods text = "
 ^{style [fontweight=bold fontsize=14pt] EHR Data Validity Assessment}
@@ -708,5 +719,4 @@ ods text='This interpretation is based on the analytical findings provided and h
 /*************************************************************************/
 
 ods html close;
-
 ods html close;
