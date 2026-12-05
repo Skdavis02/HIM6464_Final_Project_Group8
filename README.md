@@ -1,15 +1,17 @@
-Team Members: Sydni Davis, Julia Parys, and Ketwana Smith
+HIM6464C Fall 2026 Group 8 Final Project
+Team Members
+Sydni Davis
+Julia Parys
+Ketwana Smith
+Research Question
+Among patients eligible for breast cancer screening, are those with prior breast imaging completed outside the health system less likely to be documented as up-to-date on breast cancer screening after adjusting for age, insurance type, rurality, annual wellness visit completion, and no-show history?
 
-Research Question:  Among patients eligible for breast cancer screening, are those with prior breast imaging completed outside the health system less likely to be documented as up-to-date on breast cancer screening after adjusting for age, insurance type, rurality, annual wellness visit completion, and no-show history?
+Project Description
+This project evaluates breast cancer screening performance using electronic health record (EHR) data. Analyses include descriptive statistics, data visualizations, logistic regression modeling, EHR data quality assessment, and recommendations for healthcare leadership.
 
-Brief Project Description: This project evaluates breast cancer screening performance within a healthcare system using electronic health record (EHR) data. The analysis investigates whether patients with prior breast imaging completed outside the health system are less likely to be documented as up-to-date on breast cancer screening after adjusting for age, insurance type, rurality, annual wellness visit completion, and no-show history. The project includes data analysis, visualization, logistic regression modeling, EHR data quality assessment, and recommendations for healthcare leadership.
-
-
-Respository Structure: 
-- data/: Contains the breast cancer dataset, data dictionary, and supporting data documentation.
-- code/: Contains SAS programs used for data preparation, descriptive analyses, visualizations, and logistic regression modeling.
-- output/: Contains analytical outputs generated from SAS, including tables, graphs, HTML reports, and log files.
-- final_report/: Contains the final report, presentation materials, and AI appendix submitted for the project.
-- README.md: Provides an overview of the project, repository contents, and project objectives.
-
-
+Repository Structure
+data/ – Dataset, data dictionary, and supporting documentation
+code/ – SAS programs and analysis code
+output/ – Tables, graphs, HTML reports, and log files
+final_report/ – Final report, presentation, and AI appendix
+README.md – Project overview and repository information
